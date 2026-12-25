@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppThemeBase" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/pure_black</item>
+        <item name="android:colorBackground">@color/pure_black</item>
+        <item name="android:colorPrimary">@color/pure_white</item>
+        <item name="android:colorPrimaryDark">@color/pure_black</item>
+        <item name="android:colorAccent">@color/pure_white</item>
+        <item name="android:colorControlActivated">@color/pure_white</item>
+        <item name="android:colorControlHighlight">@color/white_20</item>
+        <item name="android:statusBarColor">@color/pure_black</item>
+        <item name="android:navigationBarColor">@color/pure_black</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:textColorPrimary">@color/pure_white</item>
+        <item name="android:textColorSecondary">@color/white_70</item>
+        <item name="android:textColorHint">@color/white_45</item>
+        <item name="android:windowAnimationStyle">@android:style/Animation.Activity</item>
+    </style>
+
+    <style name="AppTheme" parent="AppThemeBase" />
+
+    <style name="PureDialog" parent="android:Theme.Material.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/bg_dialog</item>
+        <item name="android:colorBackground">@color/surface_black</item>
+        <item name="android:textColor">@color/pure_white</item>
+        <item name="android:textColorPrimary">@color/pure_white</item>
+        <item name="android:textColorSecondary">@color/white_70</item>
+        <item name="android:colorAccent">@color/pure_white</item>
+    </style>
+</resources>

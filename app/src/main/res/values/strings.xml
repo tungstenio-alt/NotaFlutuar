@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nota Flutuar</string>
+    <string name="app_subtitle">Notas sobre qualquer tela • Offline</string>
+    <string name="badge_offline">OFFLINE</string>
+    <string name="btn_start_float">ATIVAR NOTA FLUTUANTE</string>
+    <string name="btn_stop_float">DESATIVAR NOTA FLUTUANTE</string>
+    <string name="search_hint">Buscar notas…</string>
+    <string name="tab_all">Todas</string>
+    <string name="tab_pinned">Fixadas</string>
+    <string name="empty_notes">Nenhuma nota ainda.\nToque em + para criar sua primeira nota.</string>
+    <string name="empty_pinned">Nenhuma nota fixada.\nFixe uma nota para acesso rápido.</string>
+    <string name="empty_search">Nenhuma nota encontrada para essa busca.</string>
+    <string name="perm_overlay_title">Permissão de sobreposição</string>
+    <string name="perm_overlay_desc">Necessária para a nota flutuar sobre outros aplicativos.</string>
+    <string name="perm_overlay_btn">PERMITIR</string>
+    <string name="perm_notif_title">Permissão de notificação</string>
+    <string name="perm_notif_desc">Mostra o atalho rápido para abrir, criar ou fechar a nota.</string>
+    <string name="perm_notif_btn">ATIVAR</string>
+    <string name="title_hint">Título da nota</string>
+    <string name="content_hint">Escreva sua nota aqui…</string>
+    <string name="untitled">Sem título</string>
+    <string name="saved_local">Salvo localmente</string>
+    <string name="saving">Salvando…</string>
+    <string name="new_note_local">Nova nota (local)</string>
+    <string name="notif_channel_name">Nota Flutuar</string>
+    <string name="notif_channel_desc">Controle discreto da nota flutuante ativa</string>
+    <string name="notif_pinned_channel_name">Nota Fixada</string>
+    <string name="notif_pinned_channel_desc">Exibe uma nota fixada na barra de notificações</string>
+    <string name="notif_active_title">Nota Flutuar ativa</string>
+    <string name="notif_active_expanded">Toque para gerenciar suas notas</string>
+    <string name="notif_active_collapsed_bubble">Bolha flutuante pronta na tela</string>
+    <string name="notif_active_collapsed_edge">Aba lateral pronta para puxar</string>
+    <string name="notif_editing_over_apps">Editando sobre outros apps</string>
+    <string name="notif_tap_show">Toque em Mostrar para abrir</string>
+    <string name="notif_empty_note">(Nota vazia)</string>
+    <string name="notif_action_float">Flutuar</string>
+    <string name="action_show">Mostrar</string>
+    <string name="action_hide">Ocultar</string>
+    <string name="action_new">Nova</string>
+    <string name="action_stop">Parar</string>
+    <string name="copied">Texto copiado</string>
+    <string name="deleted">Nota excluída</string>
+    <string name="open_source_info" formatted="false">100% offline • Sem permissão de internet • Código aberto (MIT)</string>
+
+    <!-- Counts & time -->
+    <string name="note_count_one">%d nota</string>
+    <string name="note_count_many">%d notas</string>
+    <string name="word_count_one">%1$d palavra • %2$d caract.</string>
+    <string name="word_count_many">%1$d palavras • %2$d caract.</string>
+    <string name="chars_short">%d caract.</string>
+    <string name="time_now">Agora</string>
+    <string name="time_minutes">Há %d min</string>
+    <string name="time_hours">Há %d h</string>
+    <string name="time_yesterday">Ontem</string>
+    <string name="time_days">Há %d dias</string>
+
+    <!-- Floating note settings -->
+    <string name="label_color">Cor</string>
+    <string name="label_opacity">Opacidade</string>
+    <string name="label_font_size">Fonte</string>
+    <string name="font_small">Pequena</string>
+    <string name="font_medium">Média</string>
+    <string name="font_large">Grande</string>
+    <string name="label_hide_mode">Modo recolhido</string>
+    <string name="mode_bubble">Bolha</string>
+    <string name="mode_edge">Lateral</string>
+    <string name="btn_copy">Copiar</string>
+    <string name="btn_title">Título</string>
+    <string name="btn_new_plus">+ Nova</string>
+    <string name="btn_language">Idioma</string>
+    <string name="badge_floating">FLUTUANDO</string>
+
+    <!-- Theme names -->
+    <string name="theme_pure_black">Preto puro</string>
+    <string name="theme_graphite">Grafite</string>
+    <string name="theme_soft_gray">Cinza suave</string>
+    <string name="theme_mist_blue">Azul névoa</string>
+    <string name="theme_soft_yellow">Amarelo suave</string>
+    <string name="theme_sand">Areia</string>
+    <string name="theme_soft_white">Branco suave</string>
+
+    <!-- Main dialogs & menus -->
+    <string name="settings_title">Configurações</string>
+    <string name="settings_color">Cor da nota flutuante: %s</string>
+    <string name="settings_opacity">Opacidade da nota: %d%%</string>
+    <string name="settings_hide_mode">Recolher como: %s</string>
+    <string name="settings_language">Idioma: %s</string>
+    <string name="settings_notif_preview">Prévia na notificação: %s</string>
+    <string name="settings_notif_on">Ligada</string>
+    <string name="settings_notif_off">Oculta</string>
+    <string name="settings_export">Exportar backup local (JSON)</string>
+    <string name="settings_import">Importar backup local (JSON)</string>
+    <string name="settings_about">Sobre (Open Source &amp; Privacidade)</string>
+    <string name="dialog_color_title">Cor da nota flutuante</string>
+    <string name="dialog_opacity_title">Opacidade da nota flutuante</string>
+    <string name="dialog_hide_mode_title">Modo ao recolher a nota</string>
+    <string name="dialog_hide_mode_bubble">Bolha flutuante</string>
+    <string name="dialog_hide_mode_edge">Aba lateral (puxar da borda)</string>
+    <string name="dialog_language_title">Idioma do aplicativo</string>
+    <string name="lang_system">Automático (sistema)</string>
+    <string name="lang_pt">Português</string>
+    <string name="lang_en">English</string>
+    <string name="lang_es">Español</string>
+    <string name="btn_close">Fechar</string>
+    <string name="btn_cancel">Cancelar</string>
+    <string name="btn_delete">Excluir</string>
+    <string name="btn_ok">OK</string>
+
+    <!-- Note options -->
+    <string name="opt_float">Abrir flutuando sobre telas</string>
+    <string name="opt_pin">Fixar no topo da lista</string>
+    <string name="opt_unpin">Desafixar da lista</string>
+    <string name="opt_notif_pin">Fixar na notificação</string>
+    <string name="opt_notif_unpin">Remover da notificação</string>
+    <string name="opt_copy">Copiar texto</string>
+    <string name="opt_duplicate">Duplicar nota</string>
+    <string name="opt_delete">Excluir</string>
+    <string name="copy_suffix"> (cópia)</string>
+
+    <!-- Editor dialogs & toasts -->
+    <string name="delete_note_title">Excluir nota?</string>
+    <string name="delete_note_msg">Esta nota será removida do armazenamento local.</string>
+    <string name="toast_note_deleted_ext">Esta nota foi excluída</string>
+    <string name="toast_pinned">Nota fixada</string>
+    <string name="toast_unpinned">Nota desafixada</string>
+    <string name="toast_write_before_pin">Escreva algo antes de fixar na notificação</string>
+    <string name="toast_notif_removed">Removida da notificação</string>
+    <string name="toast_notif_pinned">Fixada na barra de notificações</string>
+    <string name="toast_grant_overlay">Autorize a sobreposição de telas primeiro</string>
+    <string name="toast_open_app_settings">Abra as configurações do app para permitir sobreposição</string>
+    <string name="toast_float_activated">Nota flutuante ativada</string>
+    <string name="toast_duplicated">Nota duplicada</string>
+    <string name="toast_export_ok">Backup local exportado com sucesso</string>
+    <string name="toast_export_err">Erro ao exportar: %s</string>
+    <string name="toast_import_ok">%d nota(s) importada(s)</string>
+    <string name="toast_import_err">Erro ao importar JSON: %s</string>
+    <string name="toast_no_file_manager">Nenhum gerenciador de arquivos encontrado</string>
+    <string name="toast_notif_preview_on">Texto exibido na notificação</string>
+    <string name="toast_notif_preview_off">Prévia oculta na notificação</string>
+    <string name="about_title">Nota Flutuar v1.0.0</string>
+    <string name="about_message">• Armazenamento 100% local (SQLite)\n• ZERO permissão de internet\n• Sem anúncios, rastreadores ou nuvem\n• Código aberto sob licença MIT\n• Android nativo puro (sem bibliotecas de terceiros)</string>
+
+    <!-- Accessibility / Content Descriptions -->
+    <string name="cd_settings">Configurações</string>
+    <string name="cd_clear_search">Limpar busca</string>
+    <string name="cd_new_note">Nova nota</string>
+    <string name="cd_back">Voltar</string>
+    <string name="cd_pin">Fixar nota</string>
+    <string name="cd_pin_notif">Fixar na notificação</string>
+    <string name="cd_float_note">Flutuar esta nota</string>
+    <string name="cd_copy">Copiar texto</string>
+    <string name="cd_delete">Excluir nota</string>
+    <string name="cd_note_settings">Configurações da nota</string>
+    <string name="cd_close">Fechar</string>
+    <string name="cd_done">Concluir edição</string>
+    <string name="cd_resize">Redimensionar</string>
+    <string name="cd_prev_note">Nota anterior</string>
+    <string name="cd_next_note">Próxima nota</string>
+    <string name="cd_open_floating">Abrir nota flutuante</string>
+    <string name="cd_pinned">Fixada</string>
+</resources>

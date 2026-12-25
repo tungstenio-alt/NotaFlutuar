@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nota Flotante</string>
+    <string name="app_subtitle">Notas sobre cualquier pantalla • Offline</string>
+    <string name="badge_offline">OFFLINE</string>
+    <string name="btn_start_float">ACTIVAR NOTA FLOTANTE</string>
+    <string name="btn_stop_float">DESACTIVAR NOTA FLOTANTE</string>
+    <string name="search_hint">Buscar notas…</string>
+    <string name="tab_all">Todas</string>
+    <string name="tab_pinned">Fijadas</string>
+    <string name="empty_notes">Aún no hay notas.\nToca + para crear tu primera nota.</string>
+    <string name="empty_pinned">No hay notas fijadas.\nFija una nota para acceso rápido.</string>
+    <string name="empty_search">No se encontraron notas para esa búsqueda.</string>
+    <string name="perm_overlay_title">Permiso de superposición</string>
+    <string name="perm_overlay_desc">Necesario para que la nota flote sobre otras aplicaciones.</string>
+    <string name="perm_overlay_btn">PERMITIR</string>
+    <string name="perm_notif_title">Permiso de notificación</string>
+    <string name="perm_notif_desc">Muestra accesos rápidos para abrir, crear o cerrar la nota.</string>
+    <string name="perm_notif_btn">ACTIVAR</string>
+    <string name="title_hint">Título de la nota</string>
+    <string name="content_hint">Escribe tu nota aquí…</string>
+    <string name="untitled">Sin título</string>
+    <string name="saved_local">Guardado localmente</string>
+    <string name="saving">Guardando…</string>
+    <string name="new_note_local">Nueva nota (local)</string>
+    <string name="notif_channel_name">Nota Flotante</string>
+    <string name="notif_channel_desc">Control discreto de la nota flotante activa</string>
+    <string name="notif_pinned_channel_name">Nota Fijada</string>
+    <string name="notif_pinned_channel_desc">Muestra una nota fijada en la barra de notificaciones</string>
+    <string name="notif_active_title">Nota Flotante activa</string>
+    <string name="notif_active_expanded">Toca para gestionar tus notas</string>
+    <string name="notif_active_collapsed_bubble">Burbuja flotante lista en pantalla</string>
+    <string name="notif_active_collapsed_edge">Pestaña lateral lista para deslizar</string>
+    <string name="notif_editing_over_apps">Editando sobre otras apps</string>
+    <string name="notif_tap_show">Toca Mostrar para abrir</string>
+    <string name="notif_empty_note">(Nota vacía)</string>
+    <string name="notif_action_float">Flotar</string>
+    <string name="action_show">Mostrar</string>
+    <string name="action_hide">Ocultar</string>
+    <string name="action_new">Nueva</string>
+    <string name="action_stop">Detener</string>
+    <string name="copied">Texto copiado</string>
+    <string name="deleted">Nota eliminada</string>
+    <string name="open_source_info" formatted="false">100% offline • Sin permiso de internet • Código abierto (MIT)</string>
+
+    <!-- Counts & time -->
+    <string name="note_count_one">%d nota</string>
+    <string name="note_count_many">%d notas</string>
+    <string name="word_count_one">%1$d palabra • %2$d caract.</string>
+    <string name="word_count_many">%1$d palabras • %2$d caract.</string>
+    <string name="chars_short">%d caract.</string>
+    <string name="time_now">Ahora</string>
+    <string name="time_minutes">Hace %d min</string>
+    <string name="time_hours">Hace %d h</string>
+    <string name="time_yesterday">Ayer</string>
+    <string name="time_days">Hace %d días</string>
+
+    <!-- Floating note settings -->
+    <string name="label_color">Color</string>
+    <string name="label_opacity">Opacidad</string>
+    <string name="label_font_size">Tamaño de fuente</string>
+    <string name="font_small">Pequeña</string>
+    <string name="font_medium">Mediana</string>
+    <string name="font_large">Grande</string>
+    <string name="label_hide_mode">Modo oculto</string>
+    <string name="mode_bubble">Burbuja</string>
+    <string name="mode_edge">Lateral</string>
+    <string name="btn_copy">Copiar</string>
+    <string name="btn_title">Título</string>
+    <string name="btn_new_plus">+ Nueva</string>
+    <string name="btn_language">Idioma</string>
+    <string name="badge_floating">FLOTANDO</string>
+
+    <!-- Theme names -->
+    <string name="theme_pure_black">Negro puro</string>
+    <string name="theme_graphite">Grafito</string>
+    <string name="theme_soft_gray">Gris suave</string>
+    <string name="theme_mist_blue">Azul niebla</string>
+    <string name="theme_soft_yellow">Amarillo suave</string>
+    <string name="theme_sand">Arena</string>
+    <string name="theme_soft_white">Blanco suave</string>
+
+    <!-- Main dialogs & menus -->
+    <string name="settings_title">Configuración</string>
+    <string name="settings_color">Color de la nota flotante: %s</string>
+    <string name="settings_opacity">Opacidad de la nota: %d%%</string>
+    <string name="settings_hide_mode">Ocultar como: %s</string>
+    <string name="settings_language">Idioma: %s</string>
+    <string name="settings_notif_preview">Vista previa en notificación: %s</string>
+    <string name="settings_notif_on">Activada</string>
+    <string name="settings_notif_off">Oculta</string>
+    <string name="settings_export">Exportar respaldo local (JSON)</string>
+    <string name="settings_import">Importar respaldo local (JSON)</string>
+    <string name="settings_about">Acerca de (Open Source y Privacidad)</string>
+    <string name="dialog_color_title">Color de la nota flotante</string>
+    <string name="dialog_opacity_title">Opacidad de la nota flotante</string>
+    <string name="dialog_hide_mode_title">Modo al contraer la nota</string>
+    <string name="dialog_hide_mode_bubble">Burbuja flotante</string>
+    <string name="dialog_hide_mode_edge">Pestaña lateral (deslizar desde el borde)</string>
+    <string name="dialog_language_title">Idioma de la aplicación</string>
+    <string name="lang_system">Automático (sistema)</string>
+    <string name="lang_pt">Português</string>
+    <string name="lang_en">English</string>
+    <string name="lang_es">Español</string>
+    <string name="btn_close">Cerrar</string>
+    <string name="btn_cancel">Cancelar</string>
+    <string name="btn_delete">Eliminar</string>
+    <string name="btn_ok">OK</string>
+
+    <!-- Note options -->
+    <string name="opt_float">Flotar sobre otras apps</string>
+    <string name="opt_pin">Fijar arriba</string>
+    <string name="opt_unpin">Desfijar</string>
+    <string name="opt_notif_pin">Fijar en notificación</string>
+    <string name="opt_notif_unpin">Quitar de notificación</string>
+    <string name="opt_copy">Copiar texto</string>
+    <string name="opt_duplicate">Duplicar nota</string>
+    <string name="opt_delete">Eliminar</string>
+    <string name="copy_suffix"> (copia)</string>
+
+    <!-- Editor dialogs & toasts -->
+    <string name="delete_note_title">¿Eliminar nota?</string>
+    <string name="delete_note_msg">Esta nota se eliminará del almacenamiento local.</string>
+    <string name="toast_note_deleted_ext">Esta nota fue eliminada</string>
+    <string name="toast_pinned">Nota fijada</string>
+    <string name="toast_unpinned">Nota desfijada</string>
+    <string name="toast_write_before_pin">Escribe algo antes de fijar en la notificación</string>
+    <string name="toast_notif_removed">Quitada de la notificación</string>
+    <string name="toast_notif_pinned">Fijada en la barra de notificaciones</string>
+    <string name="toast_grant_overlay">Autoriza primero el permiso de superposición</string>
+    <string name="toast_open_app_settings">Abre los ajustes de la app para permitir superposición</string>
+    <string name="toast_float_activated">Nota flotante activada</string>
+    <string name="toast_duplicated">Nota duplicada</string>
+    <string name="toast_export_ok">Respaldo local exportado con éxito</string>
+    <string name="toast_export_err">Error al exportar: %s</string>
+    <string name="toast_import_ok">%d nota(s) importada(s)</string>
+    <string name="toast_import_err">Error al importar JSON: %s</string>
+    <string name="toast_no_file_manager">No se encontró administrador de archivos</string>
+    <string name="toast_notif_preview_on">Vista previa visible en notificación</string>
+    <string name="toast_notif_preview_off">Vista previa oculta en notificación</string>
+    <string name="about_title">Nota Flotante v1.0.0</string>
+    <string name="about_message">• Almacenamiento 100% local (SQLite)\n• CERO permiso de internet\n• Sin anuncios, rastreadores ni nube\n• Código abierto bajo licencia MIT\n• Android nativo puro (sin librerías externas)</string>
+
+    <!-- Accessibility / Content Descriptions -->
+    <string name="cd_settings">Configuración</string>
+    <string name="cd_clear_search">Limpiar búsqueda</string>
+    <string name="cd_new_note">Nueva nota</string>
+    <string name="cd_back">Volver</string>
+    <string name="cd_pin">Fijar nota</string>
+    <string name="cd_pin_notif">Fijar en notificación</string>
+    <string name="cd_float_note">Flotar esta nota</string>
+    <string name="cd_copy">Copiar texto</string>
+    <string name="cd_delete">Eliminar nota</string>
+    <string name="cd_note_settings">Configuración de la nota</string>
+    <string name="cd_close">Cerrar</string>
+    <string name="cd_done">Terminar edición</string>
+    <string name="cd_resize">Redimensionar</string>
+    <string name="cd_prev_note">Nota anterior</string>
+    <string name="cd_next_note">Siguiente nota</string>
+    <string name="cd_open_floating">Abrir nota flotante</string>
+    <string name="cd_pinned">Fijada</string>
+</resources>

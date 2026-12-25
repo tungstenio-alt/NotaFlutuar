@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootEditor"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/pure_black"
+    android:orientation="vertical">
+
+    <!-- Barra superior -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp">
+
+        <ImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:background="@drawable/bg_icon_ripple"
+            android:contentDescription="@string/cd_back"
+            android:padding="9dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_back" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <ImageButton
+            android:id="@+id/btnEditorPin"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_icon_ripple"
+            android:contentDescription="@string/cd_pin"
+            android:padding="9dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_pin_outline" />
+
+        <ImageButton
+            android:id="@+id/btnEditorNotif"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_icon_ripple"
+            android:contentDescription="@string/cd_pin_notif"
+            android:padding="9dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_bell" />
+
+        <ImageButton
+            android:id="@+id/btnEditorFloat"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_icon_ripple"
+            android:contentDescription="@string/cd_float_note"
+            android:padding="9dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_float" />
+
+        <ImageButton
+            android:id="@+id/btnEditorCopy"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_icon_ripple"
+            android:contentDescription="@string/cd_copy"
+            android:padding="9dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_copy" />
+
+        <ImageButton
+            android:id="@+id/btnEditorDelete"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_icon_ripple"
+            android:contentDescription="@string/cd_delete"
+            android:padding="9dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_delete" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/border_subtle" />
+
+    <!-- Campo de título -->
+    <EditText
+        android:id="@+id/etTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@android:color/transparent"
+        android:hint="@string/title_hint"
+        android:imeOptions="actionNext"
+        android:inputType="textCapSentences|textMultiLine"
+        android:maxLines="3"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="18dp"
+        android:paddingBottom="10dp"
+        android:textColor="@color/pure_white"
+        android:textColorHint="@color/white_45"
+        android:textSize="22sp"
+        android:textStyle="bold" />
+
+    <View
+        android:layout_width="48dp"
+        android:layout_height="1dp"
+        android:layout_marginStart="20dp"
+        android:background="@color/border_strong" />
+
+    <!-- Campo de conteúdo -->
+    <EditText
+        android:id="@+id/etContent"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@android:color/transparent"
+        android:gravity="top|start"
+        android:hint="@string/content_hint"
+        android:inputType="textCapSentences|textMultiLine"
+        android:lineSpacingExtra="5dp"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="14dp"
+        android:paddingBottom="20dp"
+        android:scrollbars="vertical"
+        android:textColor="@color/pure_white"
+        android:textColorHint="@color/white_45"
+        android:textSize="16sp" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/border_subtle" />
+
+    <!-- Barra de status inferior -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="38dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp">
+
+        <TextView
+            android:id="@+id/tvEditorStatus"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/saved_local"
+            android:textColor="@color/white_45"
+            android:textSize="11sp" />
+
+        <TextView
+            android:id="@+id/tvEditorCount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="0 palavras • 0 caract."
+            android:textColor="@color/white_45"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+</LinearLayout>
