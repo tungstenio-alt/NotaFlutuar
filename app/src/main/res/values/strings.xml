@@ -66,9 +66,12 @@
     <string name="mode_bubble">Bolha</string>
     <string name="mode_edge">Lateral</string>
     <string name="btn_copy">Copiar</string>
+    <string name="btn_paste">Colar</string>
+    <string name="btn_minimize">Minimizar</string>
     <string name="btn_title">Título</string>
     <string name="btn_new_plus">+ Nova</string>
     <string name="btn_language">Idioma</string>
+    <string name="pasted">Texto colado</string>
     <string name="badge_floating">FLUTUANDO</string>
 
     <!-- Theme names -->

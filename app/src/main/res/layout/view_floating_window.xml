@@ -6,16 +6,16 @@
     android:background="@drawable/bg_floating_dark"
     android:elevation="10dp">
 
-    <!-- Área principal de escrita: SEM barra superior, texto alinhado ao lado dos 3 pontos -->
+    <!-- Área de escrita ultra-minimalista: texto bem próximo à borda e aos 3 pontos -->
     <LinearLayout
         android:id="@+id/noteBodyContainer"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        android:paddingStart="38dp"
-        android:paddingEnd="36dp"
-        android:paddingTop="12dp"
-        android:paddingBottom="30dp">
+        android:paddingStart="26dp"
+        android:paddingEnd="10dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="26dp">
 
         <EditText
             android:id="@+id/etFloatTitle"
@@ -27,7 +27,7 @@
             android:inputType="textCapSentences"
             android:maxLines="1"
             android:paddingTop="0dp"
-            android:paddingBottom="4dp"
+            android:paddingBottom="3dp"
             android:textColor="@color/pure_white"
             android:textColorHint="@color/white_45"
             android:textSize="15sp"
@@ -43,22 +43,22 @@
             android:gravity="top|start"
             android:hint="@string/content_hint"
             android:inputType="textCapSentences|textMultiLine"
-            android:lineSpacingExtra="5dp"
+            android:lineSpacingExtra="4dp"
             android:paddingTop="0dp"
-            android:paddingBottom="4dp"
+            android:paddingBottom="2dp"
             android:scrollbars="vertical"
             android:textColor="@color/pure_white"
             android:textColorHint="@color/white_45"
             android:textSize="15sp" />
     </LinearLayout>
 
-    <!-- Painel de configurações (aberto pelo ⋮ no canto superior esquerdo) -->
+    <!-- Painel minimalista de configurações (aberto pelo ⋮) -->
     <ScrollView
         android:id="@+id/floatingSettingsPanel"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:clipToPadding="false"
-        android:paddingTop="40dp"
+        android:paddingTop="32dp"
         android:scrollbars="none"
         android:visibility="gone">
 
@@ -66,40 +66,14 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingStart="14dp"
-            android:paddingEnd="14dp"
-            android:paddingBottom="16dp">
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:paddingBottom="10dp">
 
-            <!-- Seção: Cores suaves -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:id="@+id/tvLabelColor"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="@string/label_color"
-                    android:textColor="@color/white_70"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvSelectedColorName"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/theme_pure_black"
-                    android:textColor="@color/white_45"
-                    android:textSize="10sp" />
-            </LinearLayout>
-
+            <!-- Cores suaves -->
             <HorizontalScrollView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
                 android:scrollbars="none">
 
                 <LinearLayout
@@ -110,22 +84,11 @@
                     android:orientation="horizontal" />
             </HorizontalScrollView>
 
-            <!-- Seção: Opacidade (100 / 75 / 50 / 25) -->
-            <TextView
-                android:id="@+id/tvLabelOpacity"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="@string/label_opacity"
-                android:textColor="@color/white_70"
-                android:textSize="11sp"
-                android:textStyle="bold" />
-
+            <!-- Opacidade: 100 / 75 / 50 / 25 -->
             <LinearLayout
-                android:id="@+id/opacityRow"
                 android:layout_width="match_parent"
-                android:layout_height="30dp"
-                android:layout_marginTop="6dp"
+                android:layout_height="26dp"
+                android:layout_marginTop="8dp"
                 android:orientation="horizontal">
 
                 <TextView
@@ -172,20 +135,10 @@
                     android:textStyle="bold" />
             </LinearLayout>
 
-            <!-- Seção: Tamanho da Fonte (13 / 16 / 20 sp) -->
-            <TextView
-                android:id="@+id/tvLabelFontSize"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="@string/label_font_size"
-                android:textColor="@color/white_70"
-                android:textSize="11sp"
-                android:textStyle="bold" />
-
+            <!-- Fonte: 13 / 16 / 20 -->
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="28dp"
+                android:layout_height="26dp"
                 android:layout_marginTop="6dp"
                 android:orientation="horizontal">
 
@@ -195,7 +148,7 @@
                     android:layout_height="match_parent"
                     android:layout_weight="1"
                     android:gravity="center"
-                    android:text="@string/font_small"
+                    android:text="A-"
                     android:textSize="10sp"
                     android:textStyle="bold" />
 
@@ -203,39 +156,29 @@
                     android:id="@+id/btnFontMedium"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
-                    android:layout_marginStart="5dp"
+                    android:layout_marginStart="4dp"
                     android:layout_weight="1"
                     android:gravity="center"
-                    android:text="@string/font_medium"
-                    android:textSize="10sp"
+                    android:text="A"
+                    android:textSize="11sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/btnFontLarge"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
-                    android:layout_marginStart="5dp"
+                    android:layout_marginStart="4dp"
                     android:layout_weight="1"
                     android:gravity="center"
-                    android:text="@string/font_large"
-                    android:textSize="10sp"
+                    android:text="A+"
+                    android:textSize="12sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
-            <!-- Seção: Modo recolhido (Bolha / Aba Lateral) -->
-            <TextView
-                android:id="@+id/tvLabelHideMode"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="@string/label_hide_mode"
-                android:textColor="@color/white_70"
-                android:textSize="11sp"
-                android:textStyle="bold" />
-
+            <!-- Modo recolhido (Bolha / Lateral) + Idioma (PT / EN / ES) -->
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="28dp"
+                android:layout_height="26dp"
                 android:layout_marginTop="6dp"
                 android:orientation="horizontal">
 
@@ -246,35 +189,24 @@
                     android:layout_weight="1"
                     android:gravity="center"
                     android:text="@string/mode_bubble"
-                    android:textSize="11sp"
+                    android:textSize="10sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/btnModeEdge"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
-                    android:layout_marginStart="6dp"
+                    android:layout_marginStart="4dp"
                     android:layout_weight="1"
                     android:gravity="center"
                     android:text="@string/mode_edge"
-                    android:textSize="11sp"
+                    android:textSize="10sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
-            <!-- Seção: Idioma (PT / EN / ES) -->
-            <TextView
-                android:id="@+id/tvLabelLanguage"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="@string/btn_language"
-                android:textColor="@color/white_70"
-                android:textSize="11sp"
-                android:textStyle="bold" />
-
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="28dp"
+                android:layout_height="26dp"
                 android:layout_marginTop="6dp"
                 android:orientation="horizontal">
 
@@ -285,29 +217,29 @@
                     android:layout_weight="1"
                     android:gravity="center"
                     android:text="PT"
-                    android:textSize="11sp"
+                    android:textSize="10sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/btnLangEn"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
-                    android:layout_marginStart="5dp"
+                    android:layout_marginStart="4dp"
                     android:layout_weight="1"
                     android:gravity="center"
                     android:text="EN"
-                    android:textSize="11sp"
+                    android:textSize="10sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/btnLangEs"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
-                    android:layout_marginStart="5dp"
+                    android:layout_marginStart="4dp"
                     android:layout_weight="1"
                     android:gravity="center"
                     android:text="ES"
-                    android:textSize="11sp"
+                    android:textSize="10sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
@@ -315,21 +247,61 @@
                 android:id="@+id/dividerSettings"
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="8dp"
                 android:background="@color/border_subtle" />
 
-            <!-- Navegação entre notas -->
+            <!-- Copiar / Colar / Título -->
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="32dp"
+                android:layout_height="26dp"
                 android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/btnFloatCopyText"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="@string/btn_copy"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/btnFloatPasteText"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="4dp"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="@string/btn_paste"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/btnToggleTitleText"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="4dp"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="@string/btn_title"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Navegação + Nova nota -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="28dp"
+                android:layout_marginTop="6dp"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
                 <ImageButton
                     android:id="@+id/btnFloatPrev"
-                    android:layout_width="28dp"
-                    android:layout_height="28dp"
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
                     android:background="@drawable/bg_icon_ripple"
                     android:contentDescription="@string/cd_prev_note"
                     android:padding="4dp"
@@ -340,16 +312,16 @@
                     android:id="@+id/tvFloatIndex"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:paddingStart="4dp"
-                    android:paddingEnd="4dp"
+                    android:paddingStart="3dp"
+                    android:paddingEnd="3dp"
                     android:text="1/1"
-                    android:textSize="11sp"
+                    android:textSize="10sp"
                     android:textStyle="bold" />
 
                 <ImageButton
                     android:id="@+id/btnFloatNext"
-                    android:layout_width="28dp"
-                    android:layout_height="28dp"
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
                     android:background="@drawable/bg_icon_ripple"
                     android:contentDescription="@string/cd_next_note"
                     android:padding="4dp"
@@ -373,169 +345,128 @@
                     android:textStyle="bold" />
             </LinearLayout>
 
-            <!-- Ações compactas -->
+            <!-- Minimizar / Fechar (agora dentro das configurações) -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="28dp"
-                android:layout_marginTop="8dp"
-                android:gravity="center_vertical"
+                android:layout_marginTop="6dp"
                 android:orientation="horizontal">
 
                 <TextView
-                    android:id="@+id/btnFloatCopyText"
+                    android:id="@+id/btnFloatMinimizeText"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
                     android:gravity="center"
-                    android:text="@string/btn_copy"
-                    android:textSize="11sp"
+                    android:text="@string/btn_minimize"
+                    android:textSize="10sp"
                     android:textStyle="bold" />
 
                 <TextView
-                    android:id="@+id/btnToggleTitleText"
+                    android:id="@+id/btnFloatCloseText"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
-                    android:layout_marginStart="6dp"
+                    android:layout_marginStart="5dp"
                     android:layout_weight="1"
                     android:gravity="center"
-                    android:text="@string/btn_title"
-                    android:textSize="11sp"
+                    android:text="@string/cd_close"
+                    android:textSize="10sp"
                     android:textStyle="bold" />
             </LinearLayout>
-
-            <TextView
-                android:id="@+id/tvFloatSaved"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:gravity="end"
-                android:text="@string/saved_local"
-                android:textColor="@color/white_45"
-                android:textSize="10sp" />
         </LinearLayout>
     </ScrollView>
 
-    <!-- Zonas invisíveis de redimensionamento livre nas bordas (esquerda, direita, inferior) -->
+    <!-- Zonas invisíveis de redimensionamento livre nas bordas -->
     <View
         android:id="@+id/resizeLeftEdge"
-        android:layout_width="9dp"
+        android:layout_width="8dp"
         android:layout_height="match_parent"
         android:layout_gravity="start"
-        android:layout_marginTop="40dp"
-        android:layout_marginBottom="28dp"
+        android:layout_marginTop="30dp"
+        android:layout_marginBottom="24dp"
         android:background="@android:color/transparent" />
 
     <View
         android:id="@+id/resizeRightEdge"
-        android:layout_width="9dp"
+        android:layout_width="8dp"
         android:layout_height="match_parent"
         android:layout_gravity="end"
-        android:layout_marginTop="40dp"
-        android:layout_marginBottom="28dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="24dp"
         android:background="@android:color/transparent" />
 
     <View
         android:id="@+id/resizeBottomEdge"
         android:layout_width="match_parent"
-        android:layout_height="9dp"
+        android:layout_height="8dp"
         android:layout_gravity="bottom"
-        android:layout_marginStart="18dp"
-        android:layout_marginEnd="34dp"
+        android:layout_marginStart="14dp"
+        android:layout_marginEnd="30dp"
         android:background="@android:color/transparent" />
 
     <!-- Zona invisível de arraste no topo central (sem barra superior) -->
     <FrameLayout
         android:id="@+id/floatingDragTopZone"
         android:layout_width="match_parent"
-        android:layout_height="26dp"
+        android:layout_height="22dp"
         android:layout_gravity="top|center_horizontal"
-        android:layout_marginStart="42dp"
-        android:layout_marginEnd="42dp">
+        android:layout_marginStart="32dp"
+        android:layout_marginEnd="12dp">
 
         <View
             android:id="@+id/dragIndicator"
-            android:layout_width="28dp"
-            android:layout_height="3dp"
+            android:layout_width="24dp"
+            android:layout_height="2.5dp"
             android:layout_gravity="top|center_horizontal"
-            android:layout_marginTop="5dp" />
+            android:layout_marginTop="4dp" />
     </FrameLayout>
 
-    <!-- ⋮ (3 pontos) diretamente no canto superior esquerdo -->
+    <!-- ⋮ (3 pontos) bem próximo à borda superior esquerda -->
     <ImageButton
         android:id="@+id/btnFloatMenu"
-        android:layout_width="34dp"
-        android:layout_height="34dp"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
         android:layout_gravity="top|start"
-        android:layout_marginStart="4dp"
-        android:layout_marginTop="4dp"
+        android:layout_marginStart="0dp"
+        android:layout_marginTop="2dp"
         android:background="@drawable/bg_icon_ripple"
         android:contentDescription="@string/cd_note_settings"
-        android:padding="7dp"
+        android:padding="5dp"
         android:scaleType="fitCenter"
         android:src="@drawable/ic_more_vert" />
 
-    <!-- Recolher para bolha/aba lateral ou fechar (canto superior direito) -->
-    <LinearLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="top|end"
-        android:layout_marginTop="4dp"
-        android:layout_marginEnd="4dp"
-        android:orientation="horizontal">
-
-        <ImageButton
-            android:id="@+id/btnFloatMinimize"
-            android:layout_width="30dp"
-            android:layout_height="34dp"
-            android:background="@drawable/bg_icon_ripple"
-            android:contentDescription="@string/action_hide"
-            android:padding="7dp"
-            android:scaleType="fitCenter"
-            android:src="@drawable/ic_minimize" />
-
-        <ImageButton
-            android:id="@+id/btnFloatClose"
-            android:layout_width="30dp"
-            android:layout_height="34dp"
-            android:background="@drawable/bg_icon_ripple"
-            android:contentDescription="@string/cd_close"
-            android:padding="8dp"
-            android:scaleType="fitCenter"
-            android:src="@drawable/ic_close" />
-    </LinearLayout>
-
-    <!-- Rodapé minimalista: data/hora sutil à esquerda (também arrastável) -->
+    <!-- Rodapé minimalista: data/hora discreta à esquerda (também arrastável) -->
     <FrameLayout
         android:id="@+id/floatingDragBottomZone"
         android:layout_width="match_parent"
-        android:layout_height="26dp"
+        android:layout_height="22dp"
         android:layout_gravity="bottom"
-        android:layout_marginBottom="4dp"
-        android:layout_marginEnd="40dp">
+        android:layout_marginBottom="2dp"
+        android:layout_marginEnd="32dp">
 
         <TextView
             android:id="@+id/tvFloatTime"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="bottom|start"
-            android:layout_marginStart="12dp"
-            android:layout_marginBottom="3dp"
+            android:layout_marginStart="9dp"
+            android:layout_marginBottom="2dp"
             android:text=""
             android:textColor="@color/white_45"
-            android:textSize="10sp" />
+            android:textSize="9sp" />
     </FrameLayout>
 
-    <!-- ✓ (confirmar/fechar teclado) aparece ao editar no canto inferior direito -->
+    <!-- ✓ (confirmar/fechar teclado) bem próximo à borda ao editar -->
     <ImageButton
         android:id="@+id/btnFloatDone"
-        android:layout_width="34dp"
-        android:layout_height="34dp"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
         android:layout_gravity="bottom|end"
-        android:layout_marginEnd="4dp"
-        android:layout_marginBottom="2dp"
+        android:layout_marginEnd="1dp"
+        android:layout_marginBottom="1dp"
         android:background="@drawable/bg_icon_ripple"
         android:contentDescription="@string/cd_done"
-        android:padding="7dp"
+        android:padding="5dp"
         android:scaleType="fitCenter"
         android:src="@drawable/ic_check"
         android:visibility="gone" />
@@ -543,13 +474,13 @@
     <!-- Alça discreta de redimensionamento livre no canto inferior direito -->
     <ImageView
         android:id="@+id/handleResize"
-        android:layout_width="26dp"
-        android:layout_height="26dp"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
         android:layout_gravity="bottom|end"
-        android:layout_marginEnd="2dp"
-        android:layout_marginBottom="2dp"
+        android:layout_marginEnd="1dp"
+        android:layout_marginBottom="1dp"
         android:contentDescription="@string/cd_resize"
-        android:padding="5dp"
+        android:padding="4dp"
         android:scaleType="fitCenter"
         android:src="@drawable/ic_resize" />
 

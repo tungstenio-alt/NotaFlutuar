@@ -66,9 +66,12 @@
     <string name="mode_bubble">Burbuja</string>
     <string name="mode_edge">Lateral</string>
     <string name="btn_copy">Copiar</string>
+    <string name="btn_paste">Pegar</string>
+    <string name="btn_minimize">Minimizar</string>
     <string name="btn_title">Título</string>
     <string name="btn_new_plus">+ Nueva</string>
     <string name="btn_language">Idioma</string>
+    <string name="pasted">Texto pegado</string>
     <string name="badge_floating">FLOTANDO</string>
 
     <!-- Theme names -->

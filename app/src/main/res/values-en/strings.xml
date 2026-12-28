@@ -66,9 +66,12 @@
     <string name="mode_bubble">Bubble</string>
     <string name="mode_edge">Edge tab</string>
     <string name="btn_copy">Copy</string>
+    <string name="btn_paste">Paste</string>
+    <string name="btn_minimize">Minimize</string>
     <string name="btn_title">Title</string>
     <string name="btn_new_plus">+ New</string>
     <string name="btn_language">Language</string>
+    <string name="pasted">Text pasted</string>
     <string name="badge_floating">FLOATING</string>
 
     <!-- Theme names -->

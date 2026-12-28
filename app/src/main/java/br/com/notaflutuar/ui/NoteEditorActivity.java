@@ -8,6 +8,7 @@ import android.content.ClipDescription;
 import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -18,12 +19,14 @@ import android.provider.Settings;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.View;
+import android.view.Window;
 import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import br.com.notaflutuar.R;
+import br.com.notaflutuar.data.FloatingTheme;
 import br.com.notaflutuar.data.LocaleHelper;
 import br.com.notaflutuar.data.Note;
 import br.com.notaflutuar.data.NoteDatabase;
@@ -122,11 +125,13 @@ public class NoteEditorActivity extends Activity {
         etContent.addTextChangedListener(watcher);
         updateCounts();
         updateIcons();
+        applyAppTheme();
     }
 
     @Override
     protected void onResume() {
         super.onResume();
+        applyAppTheme();
         if (!isDeleting && noteId > 0 && !hasUnsavedChanges) {
             Note latest = db.getNoteById(noteId);
             if (latest == null) {
@@ -321,6 +326,51 @@ public class NoteEditorActivity extends Activity {
         b.setPackage(getPackageName());
         b.putExtra(FloatingNoteService.EXTRA_NOTE_ID, noteId);
         sendBroadcast(b, FloatingNoteService.PERM_INTERNAL_BROADCAST);
+    }
+
+    private void applyAppTheme() {
+        FloatingTheme theme = FloatingTheme.byId(prefs.getThemeId());
+        int bg = theme.bgColor;
+        int fg = theme.fgColor;
+        int fg50 = FloatingTheme.withAlpha(fg, 130);
+
+        View root = findViewById(R.id.rootEditor);
+        if (root != null) {
+            root.setBackgroundColor(bg);
+        }
+        Window window = getWindow();
+        if (window != null) {
+            window.setStatusBarColor(bg);
+            window.setNavigationBarColor(bg);
+            View decor = window.getDecorView();
+            int flags = decor.getSystemUiVisibility();
+            if (theme.isLight) {
+                flags |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
+                    flags |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+                }
+            } else {
+                flags &= ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
+                    flags &= ~View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+                }
+            }
+            decor.setSystemUiVisibility(flags);
+        }
+
+        etTitle.setTextColor(fg);
+        etTitle.setHintTextColor(fg50);
+        etContent.setTextColor(fg);
+        etContent.setHintTextColor(fg50);
+        tvStatus.setTextColor(fg50);
+        tvCount.setTextColor(fg50);
+
+        ((ImageButton) findViewById(R.id.btnBack)).setColorFilter(fg);
+        btnPin.setColorFilter(fg);
+        btnNotif.setColorFilter(fg);
+        ((ImageButton) findViewById(R.id.btnEditorFloat)).setColorFilter(fg);
+        ((ImageButton) findViewById(R.id.btnEditorCopy)).setColorFilter(fg);
+        ((ImageButton) findViewById(R.id.btnEditorDelete)).setColorFilter(fg);
     }
 
     @SuppressWarnings("deprecation")

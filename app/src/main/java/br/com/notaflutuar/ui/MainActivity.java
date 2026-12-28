@@ -15,6 +15,7 @@ import android.content.IntentFilter;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -22,7 +23,9 @@ import android.os.PersistableBundle;
 import android.provider.Settings;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.util.TypedValue;
 import android.view.View;
+import android.view.Window;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageButton;
@@ -254,6 +257,7 @@ public class MainActivity extends Activity {
     }
 
     private void refreshUi() {
+        applyAppTheme();
         updatePermissionsBanner();
         updateFloatButton();
         loadNotes();
@@ -270,25 +274,56 @@ public class MainActivity extends Activity {
     }
 
     private void updateFloatButton() {
+        FloatingTheme theme = FloatingTheme.byId(prefs.getThemeId());
         boolean running = FloatingNoteService.isRunning;
-        btnToggleFloat.setBackgroundResource(running ? R.drawable.bg_btn_outline : R.drawable.bg_btn_white);
-        btnToggleFloat.setTextColor(running ? Color.WHITE : Color.BLACK);
+        GradientDrawable bg = new GradientDrawable();
+        bg.setCornerRadius(dp(12));
+        if (running) {
+            bg.setColor(Color.TRANSPARENT);
+            bg.setStroke(dp(1), theme.fgColor);
+            btnToggleFloat.setTextColor(theme.fgColor);
+        } else {
+            bg.setColor(theme.fgColor);
+            btnToggleFloat.setTextColor(theme.bgColor);
+        }
+        btnToggleFloat.setBackground(bg);
         btnToggleFloat.setText(running ? R.string.btn_stop_float : R.string.btn_start_float);
 
         Drawable[] drawables = btnToggleFloat.getCompoundDrawablesRelative();
         Drawable start = drawables[0];
         if (start != null) {
-            start.mutate().setTint(running ? Color.WHITE : Color.BLACK);
+            start.mutate().setTint(running ? theme.fgColor : theme.bgColor);
             btnToggleFloat.setCompoundDrawablesRelativeWithIntrinsicBounds(start, null, null, null);
         }
     }
 
     private void updateTabs() {
-        tabAll.setBackgroundResource(filterPinned ? R.drawable.bg_pill : R.drawable.bg_pill_active);
-        tabAll.setTextColor(filterPinned ? 0xB3FFFFFF : Color.BLACK);
+        FloatingTheme theme = FloatingTheme.byId(prefs.getThemeId());
+        int fg70 = FloatingTheme.withAlpha(theme.fgColor, 180);
 
-        tabPinned.setBackgroundResource(filterPinned ? R.drawable.bg_pill_active : R.drawable.bg_pill);
-        tabPinned.setTextColor(filterPinned ? Color.BLACK : 0xB3FFFFFF);
+        GradientDrawable allBg = new GradientDrawable();
+        allBg.setCornerRadius(dp(20));
+        if (!filterPinned) {
+            allBg.setColor(theme.fgColor);
+            tabAll.setTextColor(theme.bgColor);
+        } else {
+            allBg.setColor(Color.TRANSPARENT);
+            allBg.setStroke(dp(1), FloatingTheme.withAlpha(theme.borderColor, 190));
+            tabAll.setTextColor(fg70);
+        }
+        tabAll.setBackground(allBg);
+
+        GradientDrawable pinBg = new GradientDrawable();
+        pinBg.setCornerRadius(dp(20));
+        if (filterPinned) {
+            pinBg.setColor(theme.fgColor);
+            tabPinned.setTextColor(theme.bgColor);
+        } else {
+            pinBg.setColor(Color.TRANSPARENT);
+            pinBg.setStroke(dp(1), FloatingTheme.withAlpha(theme.borderColor, 190));
+            tabPinned.setTextColor(fg70);
+        }
+        tabPinned.setBackground(pinBg);
     }
 
     private void loadNotes() {
@@ -531,6 +566,7 @@ public class MainActivity extends Activity {
                 .setItems(colorNames, (d2, i2) -> {
                     prefs.setThemeId(FloatingTheme.ALL[i2].id);
                     notifyStyleChanged();
+                    refreshUi();
                 })
                 .show();
     }
@@ -639,6 +675,68 @@ public class MainActivity extends Activity {
         } else {
             registerReceiver(receiver, filter, FloatingNoteService.PERM_INTERNAL_BROADCAST, null);
         }
+    }
+
+    private void applyAppTheme() {
+        FloatingTheme theme = FloatingTheme.byId(prefs.getThemeId());
+        int bg = theme.bgColor;
+        int fg = theme.fgColor;
+        int fg70 = FloatingTheme.withAlpha(fg, 180);
+        int fg45 = FloatingTheme.withAlpha(fg, 120);
+
+        View root = findViewById(R.id.rootMain);
+        if (root != null) {
+            root.setBackgroundColor(bg);
+        }
+        Window window = getWindow();
+        if (window != null) {
+            window.setStatusBarColor(bg);
+            window.setNavigationBarColor(bg);
+            View decor = window.getDecorView();
+            int flags = decor.getSystemUiVisibility();
+            if (theme.isLight) {
+                flags |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
+                    flags |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+                }
+            } else {
+                flags &= ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
+                    flags &= ~View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+                }
+            }
+            decor.setSystemUiVisibility(flags);
+        }
+
+        TextView tvSubtitle = findViewById(R.id.tvSubtitle);
+        if (tvSubtitle != null) {
+            tvSubtitle.setTextColor(fg45);
+        }
+        ImageButton btnSettings = findViewById(R.id.btnSettings);
+        if (btnSettings != null) {
+            btnSettings.setColorFilter(fg);
+        }
+        etSearch.setTextColor(fg);
+        etSearch.setHintTextColor(fg45);
+        btnClearSearch.setColorFilter(fg70);
+        tvCount.setTextColor(fg45);
+        tvEmptyText.setTextColor(fg45);
+
+        ImageButton fab = findViewById(R.id.fabNewNote);
+        if (fab != null) {
+            GradientDrawable fabBg = new GradientDrawable();
+            fabBg.setShape(GradientDrawable.OVAL);
+            fabBg.setColor(fg);
+            fab.setBackground(fabBg);
+            fab.setColorFilter(bg);
+        }
+
+        updateTabs();
+    }
+
+    private int dp(int value) {
+        return Math.round(TypedValue.applyDimension(
+                TypedValue.COMPLEX_UNIT_DIP, value, getResources().getDisplayMetrics()));
     }
 
     @SuppressWarnings("deprecation")

@@ -1,6 +1,9 @@
 package br.com.notaflutuar.ui;
 
 import android.content.Context;
+import android.graphics.Color;
+import android.graphics.drawable.GradientDrawable;
+import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -13,10 +16,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 import br.com.notaflutuar.R;
+import br.com.notaflutuar.data.FloatingTheme;
 import br.com.notaflutuar.data.Note;
+import br.com.notaflutuar.data.PrefsManager;
 
 /**
- * Adapter minimalista em preto puro e branco para a lista local de notas.
+ * Adapter minimalista que acompanha a cor selecionada pelo usuário.
  */
 public class NoteAdapter extends BaseAdapter {
 
@@ -28,6 +33,7 @@ public class NoteAdapter extends BaseAdapter {
     private final LayoutInflater inflater;
     private final List<Note> notes = new ArrayList<>();
     private final OnFloatClickListener floatClickListener;
+    private final PrefsManager prefs;
     private long activeFloatingNoteId = -1L;
     private boolean serviceRunning = false;
 
@@ -35,6 +41,7 @@ public class NoteAdapter extends BaseAdapter {
         this.context = context;
         this.inflater = LayoutInflater.from(context);
         this.floatClickListener = floatClickListener;
+        this.prefs = new PrefsManager(context);
     }
 
     public void submitList(List<Note> items, long activeFloatingNoteId, boolean serviceRunning) {
@@ -82,9 +89,21 @@ public class NoteAdapter extends BaseAdapter {
 
         final Note note = notes.get(position);
         boolean isFloating = serviceRunning && note.id == activeFloatingNoteId;
+        FloatingTheme theme = FloatingTheme.byId(prefs.getThemeId());
+        int fg = theme.fgColor;
+        int fg70 = FloatingTheme.withAlpha(fg, 180);
+        int fg45 = FloatingTheme.withAlpha(fg, 120);
 
-        h.root.setBackgroundResource(isFloating ? R.drawable.bg_card_active : R.drawable.bg_card);
+        GradientDrawable cardBg = new GradientDrawable();
+        cardBg.setCornerRadius(dp(14));
+        cardBg.setColor(FloatingTheme.withAlpha(fg, theme.isLight ? 14 : 18));
+        cardBg.setStroke(dp(isFloating ? 2 : 1),
+                isFloating ? fg : FloatingTheme.withAlpha(theme.borderColor, 180));
+        h.root.setBackground(cardBg);
+
         h.ivPin.setVisibility(note.pinned ? View.VISIBLE : View.GONE);
+        h.ivPin.setColorFilter(fg);
+        h.tvTitle.setTextColor(fg);
         h.tvTitle.setText(note.getDisplayTitle(context));
 
         String preview = note.content == null ? "" : note.content.trim().replace('\n', ' ');
@@ -92,15 +111,27 @@ public class NoteAdapter extends BaseAdapter {
             h.tvPreview.setVisibility(View.GONE);
         } else {
             h.tvPreview.setVisibility(View.VISIBLE);
+            h.tvPreview.setTextColor(fg70);
             h.tvPreview.setText(preview);
         }
 
         int charCount = note.content == null ? 0 : note.content.length();
         String meta = FormatUtil.relativeTime(context, note.updatedAt)
                 + " • " + context.getString(R.string.chars_short, charCount);
+        h.tvMeta.setTextColor(fg45);
         h.tvMeta.setText(meta);
-        h.tvFloatingBadge.setVisibility(isFloating ? View.VISIBLE : View.GONE);
 
+        h.tvFloatingBadge.setVisibility(isFloating ? View.VISIBLE : View.GONE);
+        if (isFloating) {
+            GradientDrawable badgeBg = new GradientDrawable();
+            badgeBg.setCornerRadius(dp(6));
+            badgeBg.setColor(Color.TRANSPARENT);
+            badgeBg.setStroke(dp(1), fg);
+            h.tvFloatingBadge.setBackground(badgeBg);
+            h.tvFloatingBadge.setTextColor(fg);
+        }
+
+        h.btnFloat.setColorFilter(fg70);
         h.btnFloat.setOnClickListener(v -> {
             if (floatClickListener != null) {
                 floatClickListener.onFloatClick(note);
@@ -108,6 +139,11 @@ public class NoteAdapter extends BaseAdapter {
         });
 
         return convertView;
+    }
+
+    private int dp(int value) {
+        return Math.round(TypedValue.applyDimension(
+                TypedValue.COMPLEX_UNIT_DIP, value, context.getResources().getDisplayMetrics()));
     }
 
     private static class ViewHolder {

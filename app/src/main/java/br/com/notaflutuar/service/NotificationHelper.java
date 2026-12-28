@@ -10,6 +10,7 @@ import android.graphics.Color;
 import android.os.Build;
 
 import br.com.notaflutuar.R;
+import br.com.notaflutuar.data.FloatingTheme;
 import br.com.notaflutuar.data.LocaleHelper;
 import br.com.notaflutuar.data.Note;
 import br.com.notaflutuar.data.NoteDatabase;
@@ -18,7 +19,7 @@ import br.com.notaflutuar.ui.MainActivity;
 import br.com.notaflutuar.ui.NoteEditorActivity;
 
 /**
- * Gerencia as notificações locais com suporte a PT / EN / ES.
+ * Notificações locais minimalistas (PT / EN / ES).
  */
 public final class NotificationHelper {
     public static final String CHANNEL_SERVICE = "floating_service_channel";
@@ -39,7 +40,7 @@ public final class NotificationHelper {
         NotificationChannel serviceChannel = new NotificationChannel(
                 CHANNEL_SERVICE,
                 context.getString(R.string.notif_channel_name),
-                NotificationManager.IMPORTANCE_LOW
+                NotificationManager.IMPORTANCE_MIN
         );
         serviceChannel.setDescription(context.getString(R.string.notif_channel_desc));
         serviceChannel.setShowBadge(false);
@@ -63,6 +64,7 @@ public final class NotificationHelper {
         ensureChannels(rawContext);
         Context context = LocaleHelper.wrapContext(rawContext);
         PrefsManager prefs = new PrefsManager(rawContext);
+        FloatingTheme theme = FloatingTheme.byId(prefs.getThemeId());
 
         Intent openApp = new Intent(rawContext, MainActivity.class);
         openApp.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
@@ -74,54 +76,39 @@ public final class NotificationHelper {
         PendingIntent piToggle = PendingIntent.getForegroundService(
                 rawContext, 11, toggleIntent, pendingFlags());
 
-        Intent newIntent = new Intent(rawContext, FloatingNoteService.class);
-        newIntent.setAction(FloatingNoteService.ACTION_NEW_NOTE);
-        PendingIntent piNew = PendingIntent.getForegroundService(
-                rawContext, 12, newIntent, pendingFlags());
-
         Intent stopIntent = new Intent(rawContext, FloatingNoteService.class);
         stopIntent.setAction(FloatingNoteService.ACTION_STOP);
         PendingIntent piStop = PendingIntent.getService(
                 rawContext, 13, stopIntent, pendingFlags());
 
-        boolean isEdge = PrefsManager.COLLAPSE_EDGE.equals(prefs.getCollapseMode());
-        String title = context.getString(R.string.notif_active_title);
-        String body = isExpanded
-                ? context.getString(R.string.notif_active_expanded)
-                : context.getString(isEdge
-                        ? R.string.notif_active_collapsed_edge
-                        : R.string.notif_active_collapsed_bubble);
-
+        String title = context.getString(R.string.app_name);
+        String body = null;
         if (prefs.isShowPreviewInNotif() && activeNote != null) {
             title = activeNote.getDisplayTitle(context);
-            String content = activeNote.content == null ? "" : activeNote.content.trim();
+            String content = activeNote.content == null ? "" : activeNote.content.trim().replace('\n', ' ');
             if (!content.isEmpty()) {
-                body = content;
-            } else {
-                body = context.getString(isExpanded
-                        ? R.string.notif_editing_over_apps
-                        : R.string.notif_tap_show);
+                body = content.length() > 64 ? content.substring(0, 64) + "…" : content;
             }
         }
 
         Notification.Builder builder = new Notification.Builder(rawContext, CHANNEL_SERVICE);
-
         builder.setSmallIcon(R.drawable.ic_note)
-                .setColor(Color.BLACK)
+                .setColor(theme.isLight ? Color.DKGRAY : Color.BLACK)
                 .setContentTitle(title)
-                .setContentText(body)
-                .setStyle(new Notification.BigTextStyle().bigText(body))
                 .setContentIntent(piOpen)
                 .setOngoing(true)
                 .setOnlyAlertOnce(true)
+                .setShowWhen(false)
                 .addAction(new Notification.Action.Builder(
                         null,
                         context.getString(isExpanded ? R.string.action_hide : R.string.action_show),
                         piToggle).build())
                 .addAction(new Notification.Action.Builder(
-                        null, context.getString(R.string.action_new), piNew).build())
-                .addAction(new Notification.Action.Builder(
                         null, context.getString(R.string.action_stop), piStop).build());
+
+        if (body != null) {
+            builder.setContentText(body);
+        }
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             builder.setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_IMMEDIATE);
@@ -151,6 +138,7 @@ public final class NotificationHelper {
         }
 
         prefs.setPinnedNotifNoteId(noteId);
+        FloatingTheme theme = FloatingTheme.byId(prefs.getThemeId());
 
         Intent editIntent = new Intent(rawContext, NoteEditorActivity.class);
         editIntent.putExtra(NoteEditorActivity.EXTRA_NOTE_ID, note.id);
@@ -169,15 +157,15 @@ public final class NotificationHelper {
                 : note.content.trim();
 
         Notification.Builder builder = new Notification.Builder(rawContext, CHANNEL_PINNED);
-
         builder.setSmallIcon(R.drawable.ic_pin_filled)
-                .setColor(Color.BLACK)
+                .setColor(theme.isLight ? Color.DKGRAY : Color.BLACK)
                 .setContentTitle(note.getDisplayTitle(context))
                 .setContentText(text)
                 .setStyle(new Notification.BigTextStyle().bigText(text))
                 .setContentIntent(piEdit)
                 .setOngoing(false)
                 .setOnlyAlertOnce(true)
+                .setShowWhen(false)
                 .addAction(new Notification.Action.Builder(
                         null, context.getString(R.string.notif_action_float), piFloat).build());
 

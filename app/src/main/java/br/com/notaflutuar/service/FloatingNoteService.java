@@ -105,15 +105,8 @@ public class FloatingNoteService extends Service {
     private View noteBodyContainer;
     private ScrollView settingsPanel;
     private LinearLayout colorSwatchesRow;
-    private TextView tvLabelColor;
-    private TextView tvSelectedColorName;
-    private TextView tvLabelOpacity;
-    private TextView tvLabelFontSize;
-    private TextView tvLabelHideMode;
-    private TextView tvLabelLanguage;
     private TextView tvIndex;
     private TextView tvTime;
-    private TextView tvSaved;
     private TextView btnOp100;
     private TextView btnOp75;
     private TextView btnOp50;
@@ -127,13 +120,14 @@ public class FloatingNoteService extends Service {
     private TextView btnLangEn;
     private TextView btnLangEs;
     private TextView btnCopyText;
+    private TextView btnPasteText;
     private TextView btnToggleTitleText;
     private TextView btnNewText;
+    private TextView btnMinimizeText;
+    private TextView btnCloseText;
     private EditText etTitle;
     private EditText etContent;
     private ImageButton btnMenu;
-    private ImageButton btnMinimize;
-    private ImageButton btnClose;
     private ImageButton btnDone;
     private ImageButton btnPrev;
     private ImageButton btnNext;
@@ -520,15 +514,8 @@ public class FloatingNoteService extends Service {
         noteBodyContainer = windowView.findViewById(R.id.noteBodyContainer);
         settingsPanel = windowView.findViewById(R.id.floatingSettingsPanel);
         colorSwatchesRow = windowView.findViewById(R.id.colorSwatchesRow);
-        tvLabelColor = windowView.findViewById(R.id.tvLabelColor);
-        tvSelectedColorName = windowView.findViewById(R.id.tvSelectedColorName);
-        tvLabelOpacity = windowView.findViewById(R.id.tvLabelOpacity);
-        tvLabelFontSize = windowView.findViewById(R.id.tvLabelFontSize);
-        tvLabelHideMode = windowView.findViewById(R.id.tvLabelHideMode);
-        tvLabelLanguage = windowView.findViewById(R.id.tvLabelLanguage);
         tvIndex = windowView.findViewById(R.id.tvFloatIndex);
         tvTime = windowView.findViewById(R.id.tvFloatTime);
-        tvSaved = windowView.findViewById(R.id.tvFloatSaved);
         btnOp100 = windowView.findViewById(R.id.btnOp100);
         btnOp75 = windowView.findViewById(R.id.btnOp75);
         btnOp50 = windowView.findViewById(R.id.btnOp50);
@@ -542,13 +529,14 @@ public class FloatingNoteService extends Service {
         btnLangEn = windowView.findViewById(R.id.btnLangEn);
         btnLangEs = windowView.findViewById(R.id.btnLangEs);
         btnCopyText = windowView.findViewById(R.id.btnFloatCopyText);
+        btnPasteText = windowView.findViewById(R.id.btnFloatPasteText);
         btnToggleTitleText = windowView.findViewById(R.id.btnToggleTitleText);
         btnNewText = windowView.findViewById(R.id.btnFloatNewText);
+        btnMinimizeText = windowView.findViewById(R.id.btnFloatMinimizeText);
+        btnCloseText = windowView.findViewById(R.id.btnFloatCloseText);
         etTitle = windowView.findViewById(R.id.etFloatTitle);
         etContent = windowView.findViewById(R.id.etFloatContent);
         btnMenu = windowView.findViewById(R.id.btnFloatMenu);
-        btnMinimize = windowView.findViewById(R.id.btnFloatMinimize);
-        btnClose = windowView.findViewById(R.id.btnFloatClose);
         btnDone = windowView.findViewById(R.id.btnFloatDone);
         btnPrev = windowView.findViewById(R.id.btnFloatPrev);
         btnNext = windowView.findViewById(R.id.btnFloatNext);
@@ -670,7 +658,6 @@ public class FloatingNoteService extends Service {
                     return;
                 }
                 hasPendingSave = true;
-                tvSaved.setText(localizedContext().getString(R.string.saving));
                 handler.removeCallbacks(autoSaveRunnable);
                 handler.postDelayed(autoSaveRunnable, 350);
             }
@@ -678,10 +665,8 @@ public class FloatingNoteService extends Service {
         etTitle.addTextChangedListener(watcher);
         etContent.addTextChangedListener(watcher);
 
-        // Controles de canto
+        // Controle único de canto: 3 pontos abre as configurações
         btnMenu.setOnClickListener(v -> showSettingsPanel(!isSettingsOpen));
-        btnMinimize.setOnClickListener(v -> collapseFloatingNote());
-        btnClose.setOnClickListener(v -> stopSelfCleanly());
         btnDone.setOnClickListener(v -> releaseKeyboardFocus());
 
         // Opacidade: 100%, 75%, 50%, 25%
@@ -719,6 +704,12 @@ public class FloatingNoteService extends Service {
             copyCurrentNote();
             showSettingsPanel(false);
         });
+        btnPasteText.setOnClickListener(v -> {
+            pasteIntoCurrentNote();
+            showSettingsPanel(false);
+        });
+        btnMinimizeText.setOnClickListener(v -> collapseFloatingNote());
+        btnCloseText.setOnClickListener(v -> stopSelfCleanly());
         btnToggleTitleText.setOnClickListener(v -> {
             forceShowTitle = !forceShowTitle;
             updateTitleVisibility();
@@ -941,20 +932,14 @@ public class FloatingNoteService extends Service {
         Context lc = localizedContext();
         etTitle.setHint(lc.getString(R.string.title_hint));
         etContent.setHint(lc.getString(R.string.content_hint));
-        tvLabelColor.setText(lc.getString(R.string.label_color));
-        tvLabelOpacity.setText(lc.getString(R.string.label_opacity));
-        tvLabelFontSize.setText(lc.getString(R.string.label_font_size));
-        btnFontSmall.setText(lc.getString(R.string.font_small));
-        btnFontMedium.setText(lc.getString(R.string.font_medium));
-        btnFontLarge.setText(lc.getString(R.string.font_large));
-        tvLabelHideMode.setText(lc.getString(R.string.label_hide_mode));
         btnModeBubble.setText(lc.getString(R.string.mode_bubble));
         btnModeEdge.setText(lc.getString(R.string.mode_edge));
-        tvLabelLanguage.setText(lc.getString(R.string.btn_language));
         btnCopyText.setText(lc.getString(R.string.btn_copy));
+        btnPasteText.setText(lc.getString(R.string.btn_paste));
         btnToggleTitleText.setText(lc.getString(R.string.btn_title));
         btnNewText.setText(lc.getString(R.string.btn_new_plus));
-        tvSaved.setText(lc.getString(hasPendingSave ? R.string.saving : R.string.saved_local));
+        btnMinimizeText.setText(lc.getString(R.string.btn_minimize));
+        btnCloseText.setText(lc.getString(R.string.cd_close));
         if (activeNote != null) {
             tvTime.setText(FormatUtil.shortDateTime(lc, activeNote.updatedAt));
         }
@@ -1105,18 +1090,8 @@ public class FloatingNoteService extends Service {
 
         tvIndex.setTextColor(fg75);
         tvTime.setTextColor(fg50);
-        tvSaved.setTextColor(fg50);
-        tvLabelColor.setTextColor(fg75);
-        tvSelectedColorName.setTextColor(fg50);
-        tvSelectedColorName.setText(theme.getName(lc));
-        tvLabelOpacity.setTextColor(fg75);
-        tvLabelFontSize.setTextColor(fg75);
-        tvLabelHideMode.setTextColor(fg75);
-        tvLabelLanguage.setTextColor(fg75);
 
         btnMenu.setColorFilter(isSettingsOpen ? fg : fg75);
-        btnMinimize.setColorFilter(fg75);
-        btnClose.setColorFilter(fg75);
         btnDone.setColorFilter(fg);
         btnPrev.setColorFilter(fg);
         btnNext.setColorFilter(fg);
@@ -1142,8 +1117,11 @@ public class FloatingNoteService extends Service {
         stylePill(btnLangEs, "es".equals(lang), theme);
 
         stylePill(btnCopyText, false, theme);
+        stylePill(btnPasteText, false, theme);
         stylePill(btnToggleTitleText, forceShowTitle, theme);
         stylePill(btnNewText, true, theme);
+        stylePill(btnMinimizeText, false, theme);
+        stylePill(btnCloseText, false, theme);
     }
 
     private void reloadActiveNote(boolean forceEnsureExists) {
@@ -1186,7 +1164,6 @@ public class FloatingNoteService extends Service {
                 etContent.setText("");
                 tvTime.setText(FormatUtil.shortDateTime(lc, System.currentTimeMillis()));
             }
-            tvSaved.setText(lc.getString(R.string.saved_local));
         }
         updateTitleVisibility();
         hasPendingSave = false;
@@ -1261,17 +1238,42 @@ public class FloatingNoteService extends Service {
         }
         activeNote = db.getNoteById(activeNoteId);
         hasPendingSave = false;
-        Context lc = localizedContext();
-        if (tvSaved != null) {
-            tvSaved.setText(lc.getString(R.string.saved_local));
-        }
         if (tvTime != null && activeNote != null) {
-            tvTime.setText(FormatUtil.shortDateTime(lc, activeNote.updatedAt));
+            tvTime.setText(FormatUtil.shortDateTime(localizedContext(), activeNote.updatedAt));
         }
         NotificationHelper.refreshPinnedNotificationIfMatches(this, activeNoteId);
         updateBubbleDot();
         updateNotification();
         broadcastNotesUpdated(activeNoteId);
+    }
+
+    private void pasteIntoCurrentNote() {
+        if (etContent == null) {
+            return;
+        }
+        ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+        if (cm == null || !cm.hasPrimaryClip()) {
+            return;
+        }
+        ClipData clip = cm.getPrimaryClip();
+        if (clip == null || clip.getItemCount() == 0) {
+            return;
+        }
+        CharSequence pasted = clip.getItemAt(0).coerceToText(this);
+        if (pasted == null || pasted.length() == 0) {
+            return;
+        }
+        Editable editable = etContent.getText();
+        int start = Math.max(0, etContent.getSelectionStart());
+        int end = Math.max(0, etContent.getSelectionEnd());
+        int s = Math.min(start, end);
+        int e = Math.max(start, end);
+        if (editable != null) {
+            editable.replace(s, e, pasted);
+            hasPendingSave = true;
+            saveCurrentNote();
+            Toast.makeText(localizedContext(), R.string.pasted, Toast.LENGTH_SHORT).show();
+        }
     }
 
     private void copyCurrentNote() {
