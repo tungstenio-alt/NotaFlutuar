@@ -74,6 +74,12 @@ Se este aplicativo ajudou no seu dia a dia e você quiser **pagar um pão** opci
 
 ---
 
+## Contribuição
+
+Projeto desenvolvido com a contribuição de **Gemini** (IA do Google) para arquitetura, código, interface minimalista, segurança (AES-256-GCM) e traduções (PT / EN / ES).
+
+---
+
 ## Licença
 
 Distribuído sob a licença **MIT** — livre para usar, copiar, modificar e distribuir. Veja [LICENSE](LICENSE).
