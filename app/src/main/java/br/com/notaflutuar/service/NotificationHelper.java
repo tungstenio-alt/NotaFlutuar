@@ -16,17 +16,16 @@ import br.com.notaflutuar.data.Note;
 import br.com.notaflutuar.data.NoteDatabase;
 import br.com.notaflutuar.data.PrefsManager;
 import br.com.notaflutuar.ui.MainActivity;
-import br.com.notaflutuar.ui.NoteEditorActivity;
 
 /**
- * Notificações locais minimalistas (PT / EN / ES).
+ * Notificação local única e minimalista (apenas a necessária para o serviço em primeiro plano).
  */
 public final class NotificationHelper {
     public static final String CHANNEL_SERVICE = "floating_service_channel";
-    public static final String CHANNEL_PINNED = "pinned_note_channel";
+    private static final String LEGACY_CHANNEL_PINNED = "pinned_note_channel";
 
     public static final int NOTIF_ID_SERVICE = 1001;
-    public static final int NOTIF_ID_PINNED = 1002;
+    private static final int LEGACY_NOTIF_ID_PINNED = 1002;
 
     private NotificationHelper() {}
 
@@ -36,6 +35,10 @@ public final class NotificationHelper {
         if (nm == null) {
             return;
         }
+
+        // Remove o canal antigo para manter apenas 1 notificação/canal no Android
+        nm.deleteNotificationChannel(LEGACY_CHANNEL_PINNED);
+        nm.cancel(LEGACY_NOTIF_ID_PINNED);
 
         NotificationChannel serviceChannel = new NotificationChannel(
                 CHANNEL_SERVICE,
@@ -47,17 +50,6 @@ public final class NotificationHelper {
         serviceChannel.enableVibration(false);
         serviceChannel.setSound(null, null);
         nm.createNotificationChannel(serviceChannel);
-
-        NotificationChannel pinnedChannel = new NotificationChannel(
-                CHANNEL_PINNED,
-                context.getString(R.string.notif_pinned_channel_name),
-                NotificationManager.IMPORTANCE_LOW
-        );
-        pinnedChannel.setDescription(context.getString(R.string.notif_pinned_channel_desc));
-        pinnedChannel.setShowBadge(false);
-        pinnedChannel.enableVibration(false);
-        pinnedChannel.setSound(null, null);
-        nm.createNotificationChannel(pinnedChannel);
     }
 
     public static Notification buildServiceNotification(Context rawContext, boolean isExpanded, Note activeNote) {
@@ -81,11 +73,20 @@ public final class NotificationHelper {
         PendingIntent piStop = PendingIntent.getService(
                 rawContext, 13, stopIntent, pendingFlags());
 
+        Note displayNote = activeNote;
+        long pinnedId = prefs.getPinnedNotifNoteId();
+        if (pinnedId > 0) {
+            Note pinned = NoteDatabase.getInstance(rawContext).getNoteById(pinnedId);
+            if (pinned != null) {
+                displayNote = pinned;
+            }
+        }
+
         String title = context.getString(R.string.app_name);
         String body = null;
-        if (prefs.isShowPreviewInNotif() && activeNote != null) {
-            title = activeNote.getDisplayTitle(context);
-            String content = activeNote.content == null ? "" : activeNote.content.trim().replace('\n', ' ');
+        if (prefs.isShowPreviewInNotif() && displayNote != null) {
+            title = displayNote.getDisplayTitle(context);
+            String content = displayNote.content == null ? "" : displayNote.content.trim().replace('\n', ' ');
             if (!content.isEmpty()) {
                 body = content.length() > 64 ? content.substring(0, 64) + "…" : content;
             }
@@ -119,57 +120,19 @@ public final class NotificationHelper {
 
     public static void updatePinnedNoteNotification(Context rawContext, long noteId) {
         ensureChannels(rawContext);
-        Context context = LocaleHelper.wrapContext(rawContext);
-        NotificationManager nm = (NotificationManager) rawContext.getSystemService(Context.NOTIFICATION_SERVICE);
-        if (nm == null) {
-            return;
-        }
         PrefsManager prefs = new PrefsManager(rawContext);
         if (noteId <= 0) {
             prefs.setPinnedNotifNoteId(-1L);
-            nm.cancel(NOTIF_ID_PINNED);
-            return;
+        } else {
+            Note note = NoteDatabase.getInstance(rawContext).getNoteById(noteId);
+            prefs.setPinnedNotifNoteId(note != null ? noteId : -1L);
         }
-        Note note = NoteDatabase.getInstance(rawContext).getNoteById(noteId);
-        if (note == null) {
-            prefs.setPinnedNotifNoteId(-1L);
-            nm.cancel(NOTIF_ID_PINNED);
-            return;
+        // Mantém apenas 1 notificação ativa: atualiza a do serviço se estiver rodando
+        if (FloatingNoteService.isRunning) {
+            Intent svc = new Intent(rawContext, FloatingNoteService.class);
+            svc.setAction(FloatingNoteService.ACTION_APPLY_STYLE);
+            rawContext.startForegroundService(svc);
         }
-
-        prefs.setPinnedNotifNoteId(noteId);
-        FloatingTheme theme = FloatingTheme.byId(prefs.getThemeId());
-
-        Intent editIntent = new Intent(rawContext, NoteEditorActivity.class);
-        editIntent.putExtra(NoteEditorActivity.EXTRA_NOTE_ID, note.id);
-        editIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-        PendingIntent piEdit = PendingIntent.getActivity(
-                rawContext, 20, editIntent, pendingFlags());
-
-        Intent floatIntent = new Intent(rawContext, FloatingNoteService.class);
-        floatIntent.setAction(FloatingNoteService.ACTION_OPEN_NOTE);
-        floatIntent.putExtra(FloatingNoteService.EXTRA_NOTE_ID, note.id);
-        PendingIntent piFloat = PendingIntent.getForegroundService(
-                rawContext, 21, floatIntent, pendingFlags());
-
-        String text = note.content == null || note.content.trim().isEmpty()
-                ? context.getString(R.string.notif_empty_note)
-                : note.content.trim();
-
-        Notification.Builder builder = new Notification.Builder(rawContext, CHANNEL_PINNED);
-        builder.setSmallIcon(R.drawable.ic_pin_filled)
-                .setColor(theme.isLight ? Color.DKGRAY : Color.BLACK)
-                .setContentTitle(note.getDisplayTitle(context))
-                .setContentText(text)
-                .setStyle(new Notification.BigTextStyle().bigText(text))
-                .setContentIntent(piEdit)
-                .setOngoing(false)
-                .setOnlyAlertOnce(true)
-                .setShowWhen(false)
-                .addAction(new Notification.Action.Builder(
-                        null, context.getString(R.string.notif_action_float), piFloat).build());
-
-        nm.notify(NOTIF_ID_PINNED, builder.build());
     }
 
     public static void refreshPinnedNotificationIfMatches(Context context, long noteId) {
