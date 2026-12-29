@@ -34,6 +34,7 @@
                     android:orientation="horizontal">
 
                     <TextView
+                        android:id="@+id/tvAppTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/app_name"
@@ -43,6 +44,7 @@
                         android:letterSpacing="-0.02" />
 
                     <TextView
+                        android:id="@+id/tvOfflineBadge"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="10dp"
@@ -198,6 +200,7 @@
 
         <!-- Barra de busca -->
         <LinearLayout
+            android:id="@+id/searchContainer"
             android:layout_width="match_parent"
             android:layout_height="44dp"
             android:layout_marginTop="14dp"
@@ -208,6 +211,7 @@
             android:paddingEnd="8dp">
 
             <ImageView
+                android:id="@+id/ivSearchIcon"
                 android:layout_width="18dp"
                 android:layout_height="18dp"
                 android:src="@drawable/ic_search"

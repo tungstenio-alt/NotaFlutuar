@@ -388,7 +388,6 @@ public class MainActivity extends Activity {
         Intent svc = new Intent(this, FloatingNoteService.class);
         svc.setAction(FloatingNoteService.ACTION_START);
         startForegroundService(svc);
-        Toast.makeText(this, R.string.toast_float_activated, Toast.LENGTH_SHORT).show();
     }
 
     private void floatSpecificNote(Note note) {
@@ -708,13 +707,38 @@ public class MainActivity extends Activity {
             decor.setSystemUiVisibility(flags);
         }
 
+        TextView tvAppTitle = findViewById(R.id.tvAppTitle);
+        if (tvAppTitle != null) {
+            tvAppTitle.setTextColor(fg);
+        }
+        TextView tvOfflineBadge = findViewById(R.id.tvOfflineBadge);
+        if (tvOfflineBadge != null) {
+            GradientDrawable badgeBg = new GradientDrawable();
+            badgeBg.setCornerRadius(dp(6));
+            badgeBg.setColor(Color.TRANSPARENT);
+            badgeBg.setStroke(dp(1), FloatingTheme.withAlpha(theme.borderColor, 200));
+            tvOfflineBadge.setBackground(badgeBg);
+            tvOfflineBadge.setTextColor(fg70);
+        }
         TextView tvSubtitle = findViewById(R.id.tvSubtitle);
         if (tvSubtitle != null) {
-            tvSubtitle.setTextColor(fg45);
+            tvSubtitle.setVisibility(View.GONE);
         }
         ImageButton btnSettings = findViewById(R.id.btnSettings);
         if (btnSettings != null) {
             btnSettings.setColorFilter(fg);
+        }
+        View searchContainer = findViewById(R.id.searchContainer);
+        if (searchContainer != null) {
+            GradientDrawable searchBg = new GradientDrawable();
+            searchBg.setCornerRadius(dp(12));
+            searchBg.setColor(FloatingTheme.withAlpha(fg, theme.isLight ? 14 : 18));
+            searchBg.setStroke(dp(1), FloatingTheme.withAlpha(theme.borderColor, 180));
+            searchContainer.setBackground(searchBg);
+        }
+        android.widget.ImageView ivSearchIcon = findViewById(R.id.ivSearchIcon);
+        if (ivSearchIcon != null) {
+            ivSearchIcon.setColorFilter(fg45);
         }
         etSearch.setTextColor(fg);
         etSearch.setHintTextColor(fg45);
