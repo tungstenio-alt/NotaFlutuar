@@ -8,9 +8,9 @@ Livre para baixar, usar, estudar e modificar.
 
 ## Download (APK pronto para instalar)
 
-Baixe a versão mais recente na página de Releases:
+Baixe diretamente o APK compilado e assinado:
 
-- **[NotaFlutuar-v1.0.0.apk](https://github.com/tungstenio-alt/NotaFlutuar/releases/latest)** (Android 8.0+ / API 26–35 • ~116 KB)
+- **[NotaFlutuar-v1.0.0.apk](https://github.com/tungstenio-alt/NotaFlutuar/raw/main/releases/NotaFlutuar-v1.0.0.apk)** (Android 8.0+ / API 26–35 • ~116 KB)
 
 > **Instalação:** após baixar o `.apk`, toque nele no celular e autorize a instalação de apps desconhecidos se solicitado. Ao abrir, conceda a permissão de sobreposição (**Exibir sobre outros apps**) e, no Android 13+, a permissão de notificação.
 
