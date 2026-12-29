@@ -271,17 +271,22 @@ public class MainActivity extends Activity {
     }
 
     private void updateFloatButton() {
-        FloatingTheme theme = FloatingTheme.byId(prefs.getThemeId());
+        String appTheme = prefs.getAppTheme();
+        boolean isLight = !PrefsManager.APP_THEME_DARK.equals(appTheme);
+        int bgColor = PrefsManager.APP_THEME_YELLOW.equals(appTheme)
+                ? 0xFFFBF6D8
+                : (isLight ? 0xFFF5F5F5 : 0xFF000000);
+        int fg = isLight ? 0xFF1A1A1A : 0xFFFFFFFF;
         boolean running = FloatingNoteService.isRunning;
         GradientDrawable bg = new GradientDrawable();
         bg.setCornerRadius(dp(12));
         if (running) {
-            bg.setColor(Color.TRANSPARENT);
-            bg.setStroke(dp(1), theme.fgColor);
-            btnToggleFloat.setTextColor(theme.fgColor);
+            bg.setColor(isLight ? 0xFFFFFFFF : Color.TRANSPARENT);
+            bg.setStroke(dp(1), fg);
+            btnToggleFloat.setTextColor(fg);
         } else {
-            bg.setColor(theme.fgColor);
-            btnToggleFloat.setTextColor(theme.bgColor);
+            bg.setColor(fg);
+            btnToggleFloat.setTextColor(isLight ? 0xFFFFFFFF : bgColor);
         }
         btnToggleFloat.setBackground(bg);
         btnToggleFloat.setText(running ? R.string.btn_stop_float : R.string.btn_start_float);
@@ -289,23 +294,31 @@ public class MainActivity extends Activity {
         Drawable[] drawables = btnToggleFloat.getCompoundDrawablesRelative();
         Drawable start = drawables[0];
         if (start != null) {
-            start.mutate().setTint(running ? theme.fgColor : theme.bgColor);
+            start.mutate().setTint(running ? fg : (isLight ? 0xFFFFFFFF : bgColor));
             btnToggleFloat.setCompoundDrawablesRelativeWithIntrinsicBounds(start, null, null, null);
         }
     }
 
     private void updateTabs() {
-        FloatingTheme theme = FloatingTheme.byId(prefs.getThemeId());
-        int fg70 = FloatingTheme.withAlpha(theme.fgColor, 180);
+        String appTheme = prefs.getAppTheme();
+        boolean isLight = !PrefsManager.APP_THEME_DARK.equals(appTheme);
+        int bgColor = PrefsManager.APP_THEME_YELLOW.equals(appTheme)
+                ? 0xFFFBF6D8
+                : (isLight ? 0xFFF5F5F5 : 0xFF000000);
+        int borderColor = PrefsManager.APP_THEME_YELLOW.equals(appTheme)
+                ? 0xFFE6DEB0
+                : (isLight ? 0xFFE5E5E5 : 0xFF262626);
+        int fg = isLight ? 0xFF1A1A1A : 0xFFFFFFFF;
+        int fg70 = FloatingTheme.withAlpha(fg, 180);
 
         GradientDrawable allBg = new GradientDrawable();
         allBg.setCornerRadius(dp(20));
         if (!filterPinned) {
-            allBg.setColor(theme.fgColor);
-            tabAll.setTextColor(theme.bgColor);
+            allBg.setColor(fg);
+            tabAll.setTextColor(isLight ? 0xFFFFFFFF : bgColor);
         } else {
-            allBg.setColor(Color.TRANSPARENT);
-            allBg.setStroke(dp(1), FloatingTheme.withAlpha(theme.borderColor, 190));
+            allBg.setColor(isLight ? 0xFFFFFFFF : Color.TRANSPARENT);
+            allBg.setStroke(dp(1), borderColor);
             tabAll.setTextColor(fg70);
         }
         tabAll.setBackground(allBg);
@@ -313,11 +326,11 @@ public class MainActivity extends Activity {
         GradientDrawable pinBg = new GradientDrawable();
         pinBg.setCornerRadius(dp(20));
         if (filterPinned) {
-            pinBg.setColor(theme.fgColor);
-            tabPinned.setTextColor(theme.bgColor);
+            pinBg.setColor(fg);
+            tabPinned.setTextColor(isLight ? 0xFFFFFFFF : bgColor);
         } else {
-            pinBg.setColor(Color.TRANSPARENT);
-            pinBg.setStroke(dp(1), FloatingTheme.withAlpha(theme.borderColor, 190));
+            pinBg.setColor(isLight ? 0xFFFFFFFF : Color.TRANSPARENT);
+            pinBg.setStroke(dp(1), borderColor);
             tabPinned.setTextColor(fg70);
         }
         tabPinned.setBackground(pinBg);
@@ -480,6 +493,12 @@ public class MainActivity extends Activity {
         return getString(R.string.font_medium) + " (16sp)";
     }
 
+    private String getAppThemeDisplayName(String code) {
+        if (PrefsManager.APP_THEME_LIGHT.equals(code)) return getString(R.string.app_theme_light);
+        if (PrefsManager.APP_THEME_YELLOW.equals(code)) return getString(R.string.app_theme_yellow);
+        return getString(R.string.app_theme_dark);
+    }
+
     private void showSettingsDialog() {
         FloatingTheme currentTheme = FloatingTheme.byId(prefs.getThemeId());
         String hideModeName = PrefsManager.COLLAPSE_BUBBLE.equals(prefs.getCollapseMode())
@@ -487,13 +506,12 @@ public class MainActivity extends Activity {
                 : getString(R.string.mode_edge);
 
         String[] items = new String[]{
+                getString(R.string.settings_app_theme, getAppThemeDisplayName(prefs.getAppTheme())),
                 getString(R.string.settings_color, currentTheme.getName(this)),
                 getString(R.string.settings_opacity, prefs.getOpacityPercent()),
                 getString(R.string.label_font_size) + ": " + getFontSizeDisplayName(prefs.getFontSizeSp()),
                 getString(R.string.settings_hide_mode, hideModeName),
                 getString(R.string.settings_language, getLanguageDisplayName(prefs.getLanguageCode())),
-                getString(R.string.settings_notif_preview,
-                        getString(prefs.isShowPreviewInNotif() ? R.string.settings_notif_on : R.string.settings_notif_off)),
                 getString(R.string.settings_export),
                 getString(R.string.settings_import),
                 getString(R.string.settings_about)
@@ -504,28 +522,22 @@ public class MainActivity extends Activity {
                 .setItems(items, (dialog, which) -> {
                     switch (which) {
                         case 0:
-                            showColorPicker(currentTheme);
+                            showAppThemePicker();
                             break;
                         case 1:
-                            showOpacityPicker();
+                            showColorPicker(currentTheme);
                             break;
                         case 2:
-                            showFontSizePicker();
+                            showOpacityPicker();
                             break;
                         case 3:
-                            showHideModePicker();
+                            showFontSizePicker();
                             break;
                         case 4:
-                            showLanguagePicker();
+                            showHideModePicker();
                             break;
                         case 5:
-                            prefs.setShowPreviewInNotif(!prefs.isShowPreviewInNotif());
-                            notifyStyleChanged();
-                            Toast.makeText(this,
-                                    prefs.isShowPreviewInNotif()
-                                            ? R.string.toast_notif_preview_on
-                                            : R.string.toast_notif_preview_off,
-                                    Toast.LENGTH_SHORT).show();
+                            showLanguagePicker();
                             break;
                         case 6:
                             launchSafeForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT)
@@ -551,6 +563,27 @@ public class MainActivity extends Activity {
                 .show();
     }
 
+    private void showAppThemePicker() {
+        String cur = prefs.getAppTheme();
+        String[] codes = {
+                PrefsManager.APP_THEME_DARK,
+                PrefsManager.APP_THEME_LIGHT,
+                PrefsManager.APP_THEME_YELLOW
+        };
+        String[] labels = {
+                getString(R.string.app_theme_dark) + (PrefsManager.APP_THEME_DARK.equals(cur) ? "  ✓" : ""),
+                getString(R.string.app_theme_light) + (PrefsManager.APP_THEME_LIGHT.equals(cur) ? "  ✓" : ""),
+                getString(R.string.app_theme_yellow) + (PrefsManager.APP_THEME_YELLOW.equals(cur) ? "  ✓" : "")
+        };
+        new AlertDialog.Builder(this, R.style.PureDialog)
+                .setTitle(R.string.dialog_app_theme_title)
+                .setItems(labels, (d2, i2) -> {
+                    prefs.setAppTheme(codes[i2]);
+                    refreshUi();
+                })
+                .show();
+    }
+
     private void showColorPicker(FloatingTheme currentTheme) {
         String[] colorNames = new String[FloatingTheme.ALL.length];
         for (int i = 0; i < FloatingTheme.ALL.length; i++) {
@@ -562,7 +595,6 @@ public class MainActivity extends Activity {
                 .setItems(colorNames, (d2, i2) -> {
                     prefs.setThemeId(FloatingTheme.ALL[i2].id);
                     notifyStyleChanged();
-                    refreshUi();
                 })
                 .show();
     }
@@ -674,9 +706,16 @@ public class MainActivity extends Activity {
     }
 
     private void applyAppTheme() {
-        FloatingTheme theme = FloatingTheme.byId(prefs.getThemeId());
-        int bg = theme.bgColor;
-        int fg = theme.fgColor;
+        String appTheme = prefs.getAppTheme();
+        boolean isLight = !PrefsManager.APP_THEME_DARK.equals(appTheme);
+        int bg = PrefsManager.APP_THEME_YELLOW.equals(appTheme)
+                ? 0xFFFBF6D8
+                : (isLight ? 0xFFF5F5F5 : 0xFF000000);
+        int surfaceColor = isLight ? 0xFFFFFFFF : 0xFF121212;
+        int borderColor = PrefsManager.APP_THEME_YELLOW.equals(appTheme)
+                ? 0xFFE6DEB0
+                : (isLight ? 0xFFE5E5E5 : 0xFF262626);
+        int fg = isLight ? 0xFF1A1A1A : 0xFFFFFFFF;
         int fg70 = FloatingTheme.withAlpha(fg, 180);
         int fg45 = FloatingTheme.withAlpha(fg, 120);
 
@@ -690,7 +729,7 @@ public class MainActivity extends Activity {
             window.setNavigationBarColor(bg);
             View decor = window.getDecorView();
             int flags = decor.getSystemUiVisibility();
-            if (theme.isLight) {
+            if (isLight) {
                 flags |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
                     flags |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
@@ -712,8 +751,8 @@ public class MainActivity extends Activity {
         if (tvOfflineBadge != null) {
             GradientDrawable badgeBg = new GradientDrawable();
             badgeBg.setCornerRadius(dp(6));
-            badgeBg.setColor(Color.TRANSPARENT);
-            badgeBg.setStroke(dp(1), FloatingTheme.withAlpha(theme.borderColor, 200));
+            badgeBg.setColor(surfaceColor);
+            badgeBg.setStroke(dp(1), borderColor);
             tvOfflineBadge.setBackground(badgeBg);
             tvOfflineBadge.setTextColor(fg70);
         }
@@ -729,8 +768,8 @@ public class MainActivity extends Activity {
         if (searchContainer != null) {
             GradientDrawable searchBg = new GradientDrawable();
             searchBg.setCornerRadius(dp(12));
-            searchBg.setColor(FloatingTheme.withAlpha(fg, theme.isLight ? 14 : 18));
-            searchBg.setStroke(dp(1), FloatingTheme.withAlpha(theme.borderColor, 180));
+            searchBg.setColor(surfaceColor);
+            searchBg.setStroke(dp(1), borderColor);
             searchContainer.setBackground(searchBg);
         }
         android.widget.ImageView ivSearchIcon = findViewById(R.id.ivSearchIcon);
@@ -749,7 +788,7 @@ public class MainActivity extends Activity {
             fabBg.setShape(GradientDrawable.OVAL);
             fabBg.setColor(fg);
             fab.setBackground(fabBg);
-            fab.setColorFilter(bg);
+            fab.setColorFilter(isLight ? 0xFFFFFFFF : bg);
         }
 
         updateTabs();

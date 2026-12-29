@@ -116,11 +116,10 @@ public class FloatingNoteService extends Service {
     private TextView btnFontLarge;
     private TextView btnModeBubble;
     private TextView btnModeEdge;
-    private TextView btnLangPt;
-    private TextView btnLangEn;
-    private TextView btnLangEs;
+    private TextView btnLangCycle;
     private TextView btnCopyText;
     private TextView btnPasteText;
+    private TextView btnSelectAllText;
     private TextView btnToggleTitleText;
     private TextView btnNewText;
     private TextView btnMinimizeText;
@@ -507,11 +506,10 @@ public class FloatingNoteService extends Service {
         btnFontLarge = windowView.findViewById(R.id.btnFontLarge);
         btnModeBubble = windowView.findViewById(R.id.btnModeBubble);
         btnModeEdge = windowView.findViewById(R.id.btnModeEdge);
-        btnLangPt = windowView.findViewById(R.id.btnLangPt);
-        btnLangEn = windowView.findViewById(R.id.btnLangEn);
-        btnLangEs = windowView.findViewById(R.id.btnLangEs);
+        btnLangCycle = windowView.findViewById(R.id.btnLangCycle);
         btnCopyText = windowView.findViewById(R.id.btnFloatCopyText);
         btnPasteText = windowView.findViewById(R.id.btnFloatPasteText);
+        btnSelectAllText = windowView.findViewById(R.id.btnFloatSelectAllText);
         btnToggleTitleText = windowView.findViewById(R.id.btnToggleTitleText);
         btnNewText = windowView.findViewById(R.id.btnFloatNewText);
         btnMinimizeText = windowView.findViewById(R.id.btnFloatMinimizeText);
@@ -674,10 +672,19 @@ public class FloatingNoteService extends Service {
             updateNotification();
         });
 
-        // Idioma: PT / EN / ES
-        btnLangPt.setOnClickListener(v -> selectLanguage(LocaleHelper.LANG_PT));
-        btnLangEn.setOnClickListener(v -> selectLanguage(LocaleHelper.LANG_EN));
-        btnLangEs.setOnClickListener(v -> selectLanguage(LocaleHelper.LANG_ES));
+        // Idioma único: alterna PT → EN → ES ao tocar
+        btnLangCycle.setOnClickListener(v -> {
+            String cur = LocaleHelper.resolveLocale(this).getLanguage();
+            String next;
+            if ("pt".equals(cur)) {
+                next = LocaleHelper.LANG_EN;
+            } else if ("en".equals(cur)) {
+                next = LocaleHelper.LANG_ES;
+            } else {
+                next = LocaleHelper.LANG_PT;
+            }
+            selectLanguage(next);
+        });
 
         // Navegação e ações dentro dos 3 pontos
         btnPrev.setOnClickListener(v -> cycleNote(-1));
@@ -689,6 +696,16 @@ public class FloatingNoteService extends Service {
         btnPasteText.setOnClickListener(v -> {
             pasteIntoCurrentNote();
             showSettingsPanel(false);
+        });
+        btnSelectAllText.setOnClickListener(v -> {
+            showSettingsPanel(false);
+            if (etContent != null) {
+                setWindowFocusable(true);
+                etContent.post(() -> {
+                    etContent.requestFocus();
+                    etContent.selectAll();
+                });
+            }
         });
         btnMinimizeText.setOnClickListener(v -> collapseFloatingNote());
         btnCloseText.setOnClickListener(v -> stopSelfCleanly());
@@ -918,10 +935,12 @@ public class FloatingNoteService extends Service {
         btnModeEdge.setText(lc.getString(R.string.mode_edge));
         btnCopyText.setText(lc.getString(R.string.btn_copy));
         btnPasteText.setText(lc.getString(R.string.btn_paste));
+        btnSelectAllText.setText(lc.getString(R.string.btn_select_all));
         btnToggleTitleText.setText(lc.getString(R.string.btn_title));
         btnNewText.setText(lc.getString(R.string.btn_new_plus));
         btnMinimizeText.setText(lc.getString(R.string.btn_minimize));
         btnCloseText.setText(lc.getString(R.string.cd_close));
+        btnLangCycle.setText(LocaleHelper.resolveLocale(this).getLanguage().toUpperCase(java.util.Locale.ROOT));
         if (activeNote != null) {
             tvTime.setText(FormatUtil.shortDateTime(lc, activeNote.updatedAt));
         }
@@ -933,17 +952,15 @@ public class FloatingNoteService extends Service {
         }
         Context lc = localizedContext();
         colorSwatchesRow.removeAllViews();
-        int size = dp(22);
-        int gap = dp(7);
+        int size = dp(20);
+        int gap = dp(6);
         for (int i = 0; i < FloatingTheme.ALL.length; i++) {
             final FloatingTheme theme = FloatingTheme.ALL[i];
             boolean selected = theme.id == activeTheme.id;
 
             View swatch = new View(this);
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(size, size);
-            if (i > 0) {
-                lp.setMarginStart(gap);
-            }
+            lp.setMarginEnd(i == FloatingTheme.ALL.length - 1 ? dp(2) : gap);
             swatch.setLayoutParams(lp);
             swatch.setContentDescription(theme.getName(lc));
 
@@ -952,8 +969,6 @@ public class FloatingNoteService extends Service {
             circle.setColor(theme.bgColor);
             if (selected) {
                 circle.setStroke(dp(2), activeTheme.fgColor);
-            } else {
-                circle.setStroke(dp(1), FloatingTheme.withAlpha(activeTheme.fgColor, 65));
             }
             swatch.setBackground(circle);
             swatch.setOnClickListener(v -> {
@@ -966,14 +981,13 @@ public class FloatingNoteService extends Service {
 
     private void stylePill(TextView tv, boolean selected, FloatingTheme theme) {
         GradientDrawable bg = new GradientDrawable();
-        bg.setCornerRadius(dp(8));
+        bg.setCornerRadius(dp(6));
         if (selected) {
-            bg.setColor(theme.fgColor);
-            tv.setTextColor(theme.bgColor);
+            bg.setColor(FloatingTheme.withAlpha(theme.fgColor, theme.isLight ? 36 : 44));
+            tv.setTextColor(theme.fgColor);
         } else {
             bg.setColor(Color.TRANSPARENT);
-            bg.setStroke(dp(1), FloatingTheme.withAlpha(theme.fgColor, 65));
-            tv.setTextColor(FloatingTheme.withAlpha(theme.fgColor, 205));
+            tv.setTextColor(FloatingTheme.withAlpha(theme.fgColor, 175));
         }
         tv.setBackground(bg);
     }
@@ -1094,12 +1108,12 @@ public class FloatingNoteService extends Service {
         stylePill(btnModeEdge, isEdge, theme);
 
         String lang = LocaleHelper.resolveLocale(this).getLanguage();
-        stylePill(btnLangPt, "pt".equals(lang), theme);
-        stylePill(btnLangEn, "en".equals(lang), theme);
-        stylePill(btnLangEs, "es".equals(lang), theme);
+        btnLangCycle.setText(lang.toUpperCase(java.util.Locale.ROOT));
+        stylePill(btnLangCycle, false, theme);
 
         stylePill(btnCopyText, false, theme);
         stylePill(btnPasteText, false, theme);
+        stylePill(btnSelectAllText, false, theme);
         stylePill(btnToggleTitleText, forceShowTitle, theme);
         stylePill(btnNewText, true, theme);
         stylePill(btnMinimizeText, false, theme);

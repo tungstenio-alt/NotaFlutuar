@@ -67,6 +67,7 @@
     <string name="mode_edge">Lateral</string>
     <string name="btn_copy">Copiar</string>
     <string name="btn_paste">Colar</string>
+    <string name="btn_select_all">Tudo</string>
     <string name="btn_minimize">Minimizar</string>
     <string name="btn_title">Título</string>
     <string name="btn_new_plus">+ Nova</string>
@@ -85,6 +86,11 @@
 
     <!-- Main dialogs & menus -->
     <string name="settings_title">Configurações</string>
+    <string name="settings_app_theme">Tema do app: %s</string>
+    <string name="app_theme_dark">Escuro (AMOLED)</string>
+    <string name="app_theme_light">Claro</string>
+    <string name="app_theme_yellow">Amarelo suave</string>
+    <string name="dialog_app_theme_title">Tema do aplicativo</string>
     <string name="settings_color">Cor da nota flutuante: %s</string>
     <string name="settings_opacity">Opacidade da nota: %d%%</string>
     <string name="settings_hide_mode">Recolher como: %s</string>

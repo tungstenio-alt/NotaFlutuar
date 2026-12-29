@@ -89,16 +89,20 @@ public class NoteAdapter extends BaseAdapter {
 
         final Note note = notes.get(position);
         boolean isFloating = serviceRunning && note.id == activeFloatingNoteId;
-        FloatingTheme theme = FloatingTheme.byId(prefs.getThemeId());
-        int fg = theme.fgColor;
+        String appTheme = prefs.getAppTheme();
+        boolean isLight = !PrefsManager.APP_THEME_DARK.equals(appTheme);
+        int cardColor = isLight ? 0xFFFFFFFF : 0xFF121212;
+        int borderColor = PrefsManager.APP_THEME_YELLOW.equals(appTheme)
+                ? 0xFFE6DEB0
+                : (isLight ? 0xFFE5E5E5 : 0xFF262626);
+        int fg = isLight ? 0xFF1A1A1A : 0xFFFFFFFF;
         int fg70 = FloatingTheme.withAlpha(fg, 180);
         int fg45 = FloatingTheme.withAlpha(fg, 120);
 
         GradientDrawable cardBg = new GradientDrawable();
         cardBg.setCornerRadius(dp(14));
-        cardBg.setColor(FloatingTheme.withAlpha(fg, theme.isLight ? 14 : 18));
-        cardBg.setStroke(dp(isFloating ? 2 : 1),
-                isFloating ? fg : FloatingTheme.withAlpha(theme.borderColor, 180));
+        cardBg.setColor(cardColor);
+        cardBg.setStroke(dp(isFloating ? 2 : 1), isFloating ? fg : borderColor);
         h.root.setBackground(cardBg);
 
         h.ivPin.setVisibility(note.pinned ? View.VISIBLE : View.GONE);

@@ -329,9 +329,12 @@ public class NoteEditorActivity extends Activity {
     }
 
     private void applyAppTheme() {
-        FloatingTheme theme = FloatingTheme.byId(prefs.getThemeId());
-        int bg = theme.bgColor;
-        int fg = theme.fgColor;
+        String appTheme = prefs.getAppTheme();
+        boolean isLight = !PrefsManager.APP_THEME_DARK.equals(appTheme);
+        int bg = PrefsManager.APP_THEME_YELLOW.equals(appTheme)
+                ? 0xFFFBF6D8
+                : (isLight ? 0xFFF5F5F5 : 0xFF000000);
+        int fg = isLight ? 0xFF1A1A1A : 0xFFFFFFFF;
         int fg50 = FloatingTheme.withAlpha(fg, 130);
 
         View root = findViewById(R.id.rootEditor);
@@ -344,7 +347,7 @@ public class NoteEditorActivity extends Activity {
             window.setNavigationBarColor(bg);
             View decor = window.getDecorView();
             int flags = decor.getSystemUiVisibility();
-            if (theme.isLight) {
+            if (isLight) {
                 flags |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
                     flags |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;

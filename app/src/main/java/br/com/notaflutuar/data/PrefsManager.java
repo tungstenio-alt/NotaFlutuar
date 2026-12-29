@@ -15,6 +15,10 @@ public class PrefsManager {
     public static final String EDGE_LEFT = "left";
     public static final String EDGE_RIGHT = "right";
 
+    public static final String APP_THEME_DARK = "dark";
+    public static final String APP_THEME_LIGHT = "light";
+    public static final String APP_THEME_YELLOW = "yellow";
+
     private static final String KEY_ACTIVE_NOTE_ID = "active_note_id";
     private static final String KEY_PINNED_NOTIF_NOTE_ID = "pinned_notif_note_id";
     private static final String KEY_BUBBLE_X = "bubble_x";
@@ -29,6 +33,7 @@ public class PrefsManager {
     private static final String KEY_OPACITY_PERCENT = "opacity_percent";
     private static final String KEY_INVERT_THEME = "invert_theme";
     private static final String KEY_THEME_ID = "floating_theme_id";
+    private static final String KEY_APP_THEME = "app_theme_mode";
     private static final String KEY_LANGUAGE_CODE = "language_code";
     private static final String KEY_FONT_SIZE_SP = "font_size_sp";
     private static final String KEY_SHOW_PREVIEW_NOTIF = "show_preview_notif";
@@ -151,6 +156,20 @@ public class PrefsManager {
 
     public void setInvertTheme(boolean invert) {
         setThemeId(invert ? 6 : 0);
+    }
+
+    public String getAppTheme() {
+        String mode = prefs.getString(KEY_APP_THEME, APP_THEME_DARK);
+        if (APP_THEME_LIGHT.equals(mode)) return APP_THEME_LIGHT;
+        if (APP_THEME_YELLOW.equals(mode)) return APP_THEME_YELLOW;
+        return APP_THEME_DARK;
+    }
+
+    public void setAppTheme(String mode) {
+        String normalized = APP_THEME_DARK;
+        if (APP_THEME_LIGHT.equals(mode)) normalized = APP_THEME_LIGHT;
+        else if (APP_THEME_YELLOW.equals(mode)) normalized = APP_THEME_YELLOW;
+        prefs.edit().putString(KEY_APP_THEME, normalized).apply();
     }
 
     public int getFontSizeSp() {

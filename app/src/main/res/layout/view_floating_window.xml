@@ -52,13 +52,13 @@
             android:textSize="15sp" />
     </LinearLayout>
 
-    <!-- Painel minimalista de configurações (aberto pelo ⋮) -->
+    <!-- Painel flat, compacto e minimalista (aberto pelo ⋮) -->
     <ScrollView
         android:id="@+id/floatingSettingsPanel"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:clipToPadding="false"
-        android:paddingTop="32dp"
+        android:paddingTop="30dp"
         android:scrollbars="none"
         android:visibility="gone">
 
@@ -68,12 +68,15 @@
             android:orientation="vertical"
             android:paddingStart="10dp"
             android:paddingEnd="10dp"
-            android:paddingBottom="10dp">
+            android:paddingBottom="8dp">
 
-            <!-- Cores suaves -->
+            <!-- Cores suaves (sem cortar o último círculo) -->
             <HorizontalScrollView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:clipToPadding="false"
+                android:paddingStart="2dp"
+                android:paddingEnd="6dp"
                 android:scrollbars="none">
 
                 <LinearLayout
@@ -87,8 +90,8 @@
             <!-- Opacidade: 100 / 75 / 50 / 25 -->
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="26dp"
-                android:layout_marginTop="8dp"
+                android:layout_height="24dp"
+                android:layout_marginTop="7dp"
                 android:orientation="horizontal">
 
                 <TextView
@@ -105,7 +108,7 @@
                     android:id="@+id/btnOp75"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
-                    android:layout_marginStart="4dp"
+                    android:layout_marginStart="2dp"
                     android:layout_weight="1"
                     android:gravity="center"
                     android:text="75%"
@@ -116,7 +119,7 @@
                     android:id="@+id/btnOp50"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
-                    android:layout_marginStart="4dp"
+                    android:layout_marginStart="2dp"
                     android:layout_weight="1"
                     android:gravity="center"
                     android:text="50%"
@@ -127,7 +130,7 @@
                     android:id="@+id/btnOp25"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
-                    android:layout_marginStart="4dp"
+                    android:layout_marginStart="2dp"
                     android:layout_weight="1"
                     android:gravity="center"
                     android:text="25%"
@@ -135,11 +138,11 @@
                     android:textStyle="bold" />
             </LinearLayout>
 
-            <!-- Fonte: 13 / 16 / 20 -->
+            <!-- Fonte: A- / A / A+ -->
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="26dp"
-                android:layout_marginTop="6dp"
+                android:layout_height="24dp"
+                android:layout_marginTop="4dp"
                 android:orientation="horizontal">
 
                 <TextView
@@ -156,7 +159,7 @@
                     android:id="@+id/btnFontMedium"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
-                    android:layout_marginStart="4dp"
+                    android:layout_marginStart="2dp"
                     android:layout_weight="1"
                     android:gravity="center"
                     android:text="A"
@@ -167,7 +170,7 @@
                     android:id="@+id/btnFontLarge"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
-                    android:layout_marginStart="4dp"
+                    android:layout_marginStart="2dp"
                     android:layout_weight="1"
                     android:gravity="center"
                     android:text="A+"
@@ -175,11 +178,12 @@
                     android:textStyle="bold" />
             </LinearLayout>
 
-            <!-- Modo recolhido (Bolha / Lateral) + Idioma (PT / EN / ES) -->
+            <!-- Modo (Bolha / Lateral) + Idioma único (PT → EN → ES) na mesma linha -->
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="26dp"
-                android:layout_marginTop="6dp"
+                android:layout_height="24dp"
+                android:layout_marginTop="4dp"
+                android:gravity="center_vertical"
                 android:orientation="horizontal">
 
                 <TextView
@@ -196,49 +200,20 @@
                     android:id="@+id/btnModeEdge"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
-                    android:layout_marginStart="4dp"
+                    android:layout_marginStart="2dp"
                     android:layout_weight="1"
                     android:gravity="center"
                     android:text="@string/mode_edge"
                     android:textSize="10sp"
                     android:textStyle="bold" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="26dp"
-                android:layout_marginTop="6dp"
-                android:orientation="horizontal">
 
                 <TextView
-                    android:id="@+id/btnLangPt"
-                    android:layout_width="0dp"
+                    android:id="@+id/btnLangCycle"
+                    android:layout_width="42dp"
                     android:layout_height="match_parent"
-                    android:layout_weight="1"
+                    android:layout_marginStart="4dp"
                     android:gravity="center"
                     android:text="PT"
-                    android:textSize="10sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/btnLangEn"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginStart="4dp"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:text="EN"
-                    android:textSize="10sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/btnLangEs"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginStart="4dp"
-                    android:layout_weight="1"
-                    android:gravity="center"
-                    android:text="ES"
                     android:textSize="10sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -247,14 +222,14 @@
                 android:id="@+id/dividerSettings"
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="6dp"
                 android:background="@color/border_subtle" />
 
-            <!-- Copiar / Colar / Título -->
+            <!-- Ações de texto em linha única: Copiar / Colar / Selecionar tudo -->
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="26dp"
-                android:layout_marginTop="8dp"
+                android:layout_height="24dp"
+                android:layout_marginTop="5dp"
                 android:orientation="horizontal">
 
                 <TextView
@@ -271,7 +246,7 @@
                     android:id="@+id/btnFloatPasteText"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
-                    android:layout_marginStart="4dp"
+                    android:layout_marginStart="2dp"
                     android:layout_weight="1"
                     android:gravity="center"
                     android:text="@string/btn_paste"
@@ -279,29 +254,29 @@
                     android:textStyle="bold" />
 
                 <TextView
-                    android:id="@+id/btnToggleTitleText"
+                    android:id="@+id/btnFloatSelectAllText"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
-                    android:layout_marginStart="4dp"
+                    android:layout_marginStart="2dp"
                     android:layout_weight="1"
                     android:gravity="center"
-                    android:text="@string/btn_title"
+                    android:text="@string/btn_select_all"
                     android:textSize="10sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
-            <!-- Navegação + Nova nota -->
+            <!-- Navegação + Título + Nova nota -->
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="28dp"
-                android:layout_marginTop="6dp"
+                android:layout_height="26dp"
+                android:layout_marginTop="4dp"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
                 <ImageButton
                     android:id="@+id/btnFloatPrev"
-                    android:layout_width="26dp"
-                    android:layout_height="26dp"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
                     android:background="@drawable/bg_icon_ripple"
                     android:contentDescription="@string/cd_prev_note"
                     android:padding="4dp"
@@ -312,16 +287,16 @@
                     android:id="@+id/tvFloatIndex"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:paddingStart="3dp"
-                    android:paddingEnd="3dp"
+                    android:paddingStart="2dp"
+                    android:paddingEnd="2dp"
                     android:text="1/1"
                     android:textSize="10sp"
                     android:textStyle="bold" />
 
                 <ImageButton
                     android:id="@+id/btnFloatNext"
-                    android:layout_width="26dp"
-                    android:layout_height="26dp"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
                     android:background="@drawable/bg_icon_ripple"
                     android:contentDescription="@string/cd_next_note"
                     android:padding="4dp"
@@ -334,22 +309,34 @@
                     android:layout_weight="1" />
 
                 <TextView
+                    android:id="@+id/btnToggleTitleText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="22dp"
+                    android:gravity="center"
+                    android:paddingStart="6dp"
+                    android:paddingEnd="6dp"
+                    android:text="@string/btn_title"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+
+                <TextView
                     android:id="@+id/btnFloatNewText"
                     android:layout_width="wrap_content"
-                    android:layout_height="26dp"
+                    android:layout_height="22dp"
+                    android:layout_marginStart="4dp"
                     android:gravity="center"
-                    android:paddingStart="9dp"
-                    android:paddingEnd="9dp"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"
                     android:text="@string/btn_new_plus"
                     android:textSize="10sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
-            <!-- Minimizar / Fechar (agora dentro das configurações) -->
+            <!-- Rodapé discreto: Minimizar / Fechar -->
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="28dp"
-                android:layout_marginTop="6dp"
+                android:layout_height="24dp"
+                android:layout_marginTop="4dp"
                 android:orientation="horizontal">
 
                 <TextView
@@ -359,19 +346,17 @@
                     android:layout_weight="1"
                     android:gravity="center"
                     android:text="@string/btn_minimize"
-                    android:textSize="10sp"
-                    android:textStyle="bold" />
+                    android:textSize="10sp" />
 
                 <TextView
                     android:id="@+id/btnFloatCloseText"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
-                    android:layout_marginStart="5dp"
+                    android:layout_marginStart="2dp"
                     android:layout_weight="1"
                     android:gravity="center"
                     android:text="@string/cd_close"
-                    android:textSize="10sp"
-                    android:textStyle="bold" />
+                    android:textSize="10sp" />
             </LinearLayout>
         </LinearLayout>
     </ScrollView>

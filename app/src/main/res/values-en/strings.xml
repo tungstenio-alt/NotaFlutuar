@@ -67,6 +67,7 @@
     <string name="mode_edge">Edge tab</string>
     <string name="btn_copy">Copy</string>
     <string name="btn_paste">Paste</string>
+    <string name="btn_select_all">All</string>
     <string name="btn_minimize">Minimize</string>
     <string name="btn_title">Title</string>
     <string name="btn_new_plus">+ New</string>
@@ -85,6 +86,11 @@
 
     <!-- Main dialogs & menus -->
     <string name="settings_title">Settings</string>
+    <string name="settings_app_theme">App theme: %s</string>
+    <string name="app_theme_dark">Dark (AMOLED)</string>
+    <string name="app_theme_light">Light</string>
+    <string name="app_theme_yellow">Soft yellow</string>
+    <string name="dialog_app_theme_title">App theme</string>
     <string name="settings_color">Floating note color: %s</string>
     <string name="settings_opacity">Note opacity: %d%%</string>
     <string name="settings_hide_mode">Collapse as: %s</string>
