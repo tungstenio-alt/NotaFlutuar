@@ -14,17 +14,10 @@
         android:protectionLevel="signature" />
     <uses-permission android:name="br.com.notaflutuar.permission.INTERNAL_BROADCAST" />
 
-    <!-- Permissão exclusiva para exibir notas flutuantes sobre outros aplicativos -->
+    <!-- Única permissão do app: exibir notas flutuantes sobre outros aplicativos -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
 
-    <!-- Mantém a nota flutuante ativa com notificação persistente -->
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
-
-    <!-- Notificação de controle no Android 13+ -->
-    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-
-    <!-- Sem permissão de INTERNET: 100% offline e privado -->
+    <!-- Sem permissão de INTERNET e sem notificação própria -->
 
     <application
         android:allowBackup="false"
@@ -56,12 +49,7 @@
         <service
             android:name=".service.FloatingNoteService"
             android:enabled="true"
-            android:exported="false"
-            android:foregroundServiceType="specialUse">
-            <property
-                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="Exibe e permite editar notas flutuantes sobre outros aplicativos quando ativado pelo usuario." />
-        </service>
+            android:exported="false" />
 
     </application>
 

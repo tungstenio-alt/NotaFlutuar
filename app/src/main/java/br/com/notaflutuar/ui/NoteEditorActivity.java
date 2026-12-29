@@ -262,7 +262,7 @@ public class NoteEditorActivity extends Activity {
         Intent svc = new Intent(this, FloatingNoteService.class);
         svc.setAction(FloatingNoteService.ACTION_OPEN_NOTE);
         svc.putExtra(FloatingNoteService.EXTRA_NOTE_ID, noteId);
-        startForegroundService(svc);
+        startService(svc);
         moveTaskToBack(true);
     }
 

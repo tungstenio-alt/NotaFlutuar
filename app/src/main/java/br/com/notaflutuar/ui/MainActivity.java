@@ -267,10 +267,7 @@ public class MainActivity extends Activity {
         boolean hasOverlay = Settings.canDrawOverlays(this);
         cardOverlayPerm.setVisibility(hasOverlay ? View.GONE : View.VISIBLE);
 
-        boolean needsNotif = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
-                && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
-                != PackageManager.PERMISSION_GRANTED;
-        cardNotifPerm.setVisibility(needsNotif ? View.VISIBLE : View.GONE);
+        cardNotifPerm.setVisibility(View.GONE);
     }
 
     private void updateFloatButton() {
@@ -387,7 +384,7 @@ public class MainActivity extends Activity {
         }
         Intent svc = new Intent(this, FloatingNoteService.class);
         svc.setAction(FloatingNoteService.ACTION_START);
-        startForegroundService(svc);
+        startService(svc);
     }
 
     private void floatSpecificNote(Note note) {
@@ -400,7 +397,7 @@ public class MainActivity extends Activity {
         Intent svc = new Intent(this, FloatingNoteService.class);
         svc.setAction(FloatingNoteService.ACTION_OPEN_NOTE);
         svc.putExtra(FloatingNoteService.EXTRA_NOTE_ID, note.id);
-        startForegroundService(svc);
+        startService(svc);
         moveTaskToBack(true);
     }
 
@@ -656,7 +653,7 @@ public class MainActivity extends Activity {
         if (FloatingNoteService.isRunning) {
             Intent svc = new Intent(this, FloatingNoteService.class);
             svc.setAction(FloatingNoteService.ACTION_APPLY_STYLE);
-            startForegroundService(svc);
+            startService(svc);
         }
     }
 

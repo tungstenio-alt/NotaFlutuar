@@ -199,7 +199,6 @@ public class FloatingNoteService extends Service {
             return START_NOT_STICKY;
         }
 
-        ensureForegroundStarted();
         isRunning = true;
         prefs.setServiceRunning(true);
         ensureViewsCreated();
@@ -231,7 +230,6 @@ public class FloatingNoteService extends Service {
             if (!isExpanded) {
                 collapseFloatingNote();
             }
-            updateNotification();
         } else {
             if (activeNoteId <= 0) {
                 activeNoteId = prefs.getActiveNoteId();
@@ -243,7 +241,6 @@ public class FloatingNoteService extends Service {
         }
 
         broadcastServiceState(true);
-        updateNotification();
         return START_STICKY;
     }
 
@@ -279,22 +276,8 @@ public class FloatingNoteService extends Service {
                 || (edgeTabView != null && edgeTabView.getParent() != null);
     }
 
-    private void ensureForegroundStarted() {
-        Notification notification = NotificationHelper.buildServiceNotification(this, isExpanded, activeNote);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-            startForeground(NotificationHelper.NOTIF_ID_SERVICE, notification,
-                    ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE);
-        } else {
-            startForeground(NotificationHelper.NOTIF_ID_SERVICE, notification);
-        }
-    }
-
     private void updateNotification() {
-        NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
-        if (nm != null) {
-            nm.notify(NotificationHelper.NOTIF_ID_SERVICE,
-                    NotificationHelper.buildServiceNotification(this, isExpanded, activeNote));
-        }
+        // Sem notificação própria do app.
     }
 
     private void stopSelfCleanly() {
@@ -306,7 +289,6 @@ public class FloatingNoteService extends Service {
         isRunning = false;
         prefs.setServiceRunning(false);
         broadcastServiceState(false);
-        stopForeground(STOP_FOREGROUND_REMOVE);
         stopSelf();
     }
 

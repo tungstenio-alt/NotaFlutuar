@@ -127,11 +127,11 @@ public final class NotificationHelper {
             Note note = NoteDatabase.getInstance(rawContext).getNoteById(noteId);
             prefs.setPinnedNotifNoteId(note != null ? noteId : -1L);
         }
-        // Mantém apenas 1 notificação ativa: atualiza a do serviço se estiver rodando
+        // App não cria mais notificações próprias; apenas remove qualquer notificação antiga.
         if (FloatingNoteService.isRunning) {
             Intent svc = new Intent(rawContext, FloatingNoteService.class);
             svc.setAction(FloatingNoteService.ACTION_APPLY_STYLE);
-            rawContext.startForegroundService(svc);
+            rawContext.startService(svc);
         }
     }
 
